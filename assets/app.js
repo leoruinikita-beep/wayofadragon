@@ -30,6 +30,16 @@
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.style.overflow = open ? 'hidden' : '';
     };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'drawer__close';
+    close.setAttribute('aria-label', 'Закрыть меню');
+    close.innerHTML = '<span aria-hidden="true">×</span>';
+    close.addEventListener('click', function () {
+      setDrawer(false);
+      burger.focus();
+    });
+    drawer.appendChild(close);
     burger.addEventListener('click', function () {
       setDrawer(!drawer.classList.contains('is-open'));
     });
