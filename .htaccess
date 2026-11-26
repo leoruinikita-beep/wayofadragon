@@ -1,0 +1,44 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+SetEnvIf Host "^(www\.)?wayofadragon\.com$" SITE_IS_PRODUCTION
+
+<IfModule mod_headers.c>
+  Header always set Cache-Control "public, max-age=0, must-revalidate"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.wayofadragon.global; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://rutube.ru https://dzen.ru; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  Header always set X-Robots-Tag "noindex, nofollow" env=!SITE_IS_PRODUCTION
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^beauty-business-tour-china-2026$ /beauty-business-tour-china [R=301,L]
+
+  RewriteRule ^kak-organizovat-poezdku-v-kitaj$ /staty/kak-organizovat-poezdku-v-kitaj [R=301,L]
+  RewriteRule ^kak-organizovat-korporativnyj-vyezd-v-Kitaj$ /staty/kak-organizovat-korporativnyj-vyezd-v-kitaj [R=301,L]
+  RewriteRule ^kak-podobrat-perevodchika-v-Kitae$ /staty/kak-podobrat-perevodchika-v-kitae [R=301,L]
+  RewriteRule ^zachem-uchastvovat-v-vystavkah-v-Kitae$ /staty/zachem-uchastvovat-v-vystavkah-v-kitae [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
+  RewriteCond %{REQUEST_URI} !=/404.html
+  RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>

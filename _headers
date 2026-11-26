@@ -1,0 +1,38 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.wayofadragon.global; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://rutube.ru https://dzen.ru; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Cache-Control: public, max-age=0, must-revalidate
+
+# -----------------------------------------------------------------------------
+# ВАЖНО. CSP здесь нарочно узкий: сайт не грузит ни одного внешнего скрипта,
+# шрифта или стиля. Каждое новое подключение добавляется сюда ОСОЗНАННО и
+# проверяется на превью — «наугад» CSP не правится (требования, п. 1.2 и 11.5).
+#
+# Что добавить, когда появится соответствующий блок:
+#
+# 1) Приёмник заявок и онлайн-консультант уже разрешены в connect-src:
+#    https://api.wayofadragon.global. Если приёмник заявок окажется на другом
+#    домене — добавить его и сюда, и в form-action, иначе браузер молча
+#    заблокирует отправку формы.
+#
+# 2) Google-аналитика и реклама:
+#       script-src   ... https://www.googletagmanager.com https://www.googleadservices.com
+#       connect-src  ... https://www.google-analytics.com https://region1.google-analytics.com
+#                        https://analytics.google.com https://www.googletagmanager.com
+#                        https://googleads.g.doubleclick.net https://stats.g.doubleclick.net
+#       img-src      ... https:
+#       frame-src    https://td.doubleclick.net
+#
+# 3) Яндекс.Метрика:
+#       script-src   ... https://mc.yandex.ru
+#       connect-src  ... https://mc.yandex.ru
+#       img-src      ... https://mc.yandex.ru
+#
+# 4) Видеоотзывы уже подключены встроенными плеерами — отсюда frame-src
+#    с youtube-nocookie и rutube. Домен youtube-nocookie выбран вместо обычного
+#    youtube.com: он не ставит рекламные cookie, пока посетитель не нажал play.
+# -----------------------------------------------------------------------------

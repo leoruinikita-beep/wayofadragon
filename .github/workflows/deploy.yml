@@ -1,0 +1,103 @@
+name: Check and deploy to Timeweb
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Verify generated pages
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/make-pages.py
+          git diff --exit-code
+
+      - name: Smoke-test local site
+        run: |
+          python3 serve.py 8080 > /tmp/wayofadragon-serve.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          for path in / /prorabotka-marshruta /china-future-camp /china-interior-%26-furniture-tour; do
+            curl -fsS -o /dev/null "http://127.0.0.1:8080${path}"
+          done
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/not-found)
+          test "$code" = 404
+          curl -fsSI http://127.0.0.1:8080/assets/styles.css | grep -F 'Cache-Control: public, max-age=0, must-revalidate'
+
+      - name: Check deployment settings
+        env:
+          TIMEWEB_FTP_HOST: ${{ secrets.TIMEWEB_FTP_HOST }}
+          TIMEWEB_FTP_USER: ${{ secrets.TIMEWEB_FTP_USER }}
+          TIMEWEB_FTP_PASSWORD: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
+          TIMEWEB_FTP_DIR: ${{ secrets.TIMEWEB_FTP_DIR }}
+          TIMEWEB_SITE_URL: ${{ secrets.TIMEWEB_SITE_URL }}
+        run: |
+          : "${TIMEWEB_FTP_HOST:?Add TIMEWEB_FTP_HOST in GitHub Secrets}"
+          : "${TIMEWEB_FTP_USER:?Add TIMEWEB_FTP_USER in GitHub Secrets}"
+          : "${TIMEWEB_FTP_PASSWORD:?Add TIMEWEB_FTP_PASSWORD in GitHub Secrets}"
+          : "${TIMEWEB_FTP_DIR:?Add TIMEWEB_FTP_DIR in GitHub Secrets}"
+          : "${TIMEWEB_SITE_URL:?Add TIMEWEB_SITE_URL in GitHub Secrets}"
+
+      - name: Install deployment tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp rsync
+
+      - name: Build release directory
+        run: |
+          mkdir -p .release
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='.release/' \
+            --exclude='.DS_Store' \
+            --exclude='tools/' \
+            --exclude='serve.py' \
+            --exclude='README.md' \
+            --exclude='CHANGELOG.md' \
+            --exclude='_headers' \
+            --exclude='_redirects' \
+            ./ .release/
+
+      - name: Upload to Timeweb over FTPS
+        env:
+          TIMEWEB_FTP_HOST: ${{ secrets.TIMEWEB_FTP_HOST }}
+          TIMEWEB_FTP_USER: ${{ secrets.TIMEWEB_FTP_USER }}
+          TIMEWEB_FTP_PASSWORD: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
+          TIMEWEB_FTP_DIR: ${{ secrets.TIMEWEB_FTP_DIR }}
+        run: |
+          lftp -u "$TIMEWEB_FTP_USER,$TIMEWEB_FTP_PASSWORD" -e "
+            set cmd:fail-exit true;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            set net:max-retries 2;
+            open $TIMEWEB_FTP_HOST;
+            mirror --reverse --verbose --no-perms .release $TIMEWEB_FTP_DIR;
+            bye
+          "
+
+      - name: Smoke-test deployed site
+        env:
+          TIMEWEB_SITE_URL: ${{ secrets.TIMEWEB_SITE_URL }}
+        run: |
+          for path in / /prorabotka-marshruta /china-interior-%26-furniture-tour; do
+            curl -fsS -o /dev/null "${TIMEWEB_SITE_URL}${path}"
+          done
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${TIMEWEB_SITE_URL}/not-found")
+          test "$code" = 404

@@ -1,0 +1,20 @@
+# Старый адрес главной
+/index.html            /                 301
+
+# Бьюти-тур: на действующем сайте старый адрес с «-2026» отдаёт 301
+# на канонический. Повторяем, чтобы внешние ссылки и выдача не сломались.
+/beauty-business-tour-china-2026   /beauty-business-tour-china   301
+
+# Статьи переехали в раздел /staty/. Старые адреса были в корне и уже
+# в индексе, поэтому отдаём постоянное перенаправление — иначе потеряем
+# накопленные позиции и внешние ссылки. Регистр в старых адресах сохранён:
+# на действующем сайте они именно такие.
+/kak-organizovat-poezdku-v-kitaj          /staty/kak-organizovat-poezdku-v-kitaj            301
+/kak-organizovat-korporativnyj-vyezd-v-Kitaj  /staty/kak-organizovat-korporativnyj-vyezd-v-kitaj  301
+/kak-podobrat-perevodchika-v-Kitae        /staty/kak-podobrat-perevodchika-v-kitae          301
+/zachem-uchastvovat-v-vystavkah-v-Kitae   /staty/zachem-uchastvovat-v-vystavkah-v-kitae     301
+
+# Правила-перехватчика всех адресов (/*  /index.html  200) здесь НЕТ и быть не должно:
+# с ним любой несуществующий адрес отдавал бы код 200 и главную страницу, Google
+# считает это «мягкими 404» и понижает сайт (требования, п. 5.1).
+# Несуществующие адреса отдают честную 404 — файл 404.html.
