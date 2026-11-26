@@ -74,18 +74,20 @@ jobs:
             --exclude='_redirects' \
             ./ .release/
 
-      - name: Upload to Timeweb over FTPS
+      - name: Upload to Timeweb over FTP(S)
         env:
           TIMEWEB_FTP_HOST: ${{ secrets.TIMEWEB_FTP_HOST }}
           TIMEWEB_FTP_USER: ${{ secrets.TIMEWEB_FTP_USER }}
           TIMEWEB_FTP_PASSWORD: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
           TIMEWEB_FTP_DIR: ${{ secrets.TIMEWEB_FTP_DIR }}
+          TIMEWEB_FTP_SECURE: ${{ secrets.TIMEWEB_FTP_SECURE }}
         run: |
+          secure="${TIMEWEB_FTP_SECURE:-false}"
           lftp -u "$TIMEWEB_FTP_USER,$TIMEWEB_FTP_PASSWORD" -e "
             set cmd:fail-exit true;
-            set ftp:ssl-force true;
-            set ftp:ssl-protect-data true;
-            set ssl:verify-certificate true;
+            set ftp:ssl-force $secure;
+            set ftp:ssl-protect-data $secure;
+            set ssl:verify-certificate $secure;
             set net:max-retries 2;
             open $TIMEWEB_FTP_HOST;
             mirror --reverse --verbose --no-perms .release $TIMEWEB_FTP_DIR;
