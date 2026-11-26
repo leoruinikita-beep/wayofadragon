@@ -55,7 +55,7 @@ jobs:
       - name: Install deployment tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y lftp rsync
+          sudo apt-get install -y rsync openssh-client sshpass
 
       - name: Build release directory
         run: |
@@ -74,25 +74,19 @@ jobs:
             --exclude='_redirects' \
             ./ .release/
 
-      - name: Upload to Timeweb over FTP(S)
+      - name: Upload to Timeweb over SSH
         env:
           TIMEWEB_FTP_HOST: ${{ secrets.TIMEWEB_FTP_HOST }}
           TIMEWEB_FTP_USER: ${{ secrets.TIMEWEB_FTP_USER }}
           TIMEWEB_FTP_PASSWORD: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
           TIMEWEB_FTP_DIR: ${{ secrets.TIMEWEB_FTP_DIR }}
-          TIMEWEB_FTP_SECURE: ${{ secrets.TIMEWEB_FTP_SECURE }}
+          TIMEWEB_SSH_PORT: ${{ secrets.TIMEWEB_SSH_PORT }}
         run: |
-          secure="${TIMEWEB_FTP_SECURE:-false}"
-          lftp -u "$TIMEWEB_FTP_USER,$TIMEWEB_FTP_PASSWORD" -e "
-            set cmd:fail-exit true;
-            set ftp:ssl-force $secure;
-            set ftp:ssl-protect-data $secure;
-            set ssl:verify-certificate $secure;
-            set net:max-retries 2;
-            open $TIMEWEB_FTP_HOST;
-            mirror --reverse --verbose --no-perms .release $TIMEWEB_FTP_DIR;
-            bye
-          "
+          port="${TIMEWEB_SSH_PORT:-22}"
+          export SSHPASS="$TIMEWEB_FTP_PASSWORD"
+          sshpass -e rsync -az --info=stats1 \
+            -e "ssh -p $port -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20" \
+            .release/ "$TIMEWEB_FTP_USER@$TIMEWEB_FTP_HOST:$TIMEWEB_FTP_DIR/"
 
       - name: Smoke-test deployed site
         env:
