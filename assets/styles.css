@@ -331,6 +331,14 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
   backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
 }
 
+.hero--shot-ai{
+  background-image:url(img/soberi-svoyu-ii-komandu/hero.webp);
+  background-position:52% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-ai{ background-position:50% 50%; }
+}
+
 .hero--shot-turnkey{
   background-image:url(img/biznes-tur-v-kitaj-pod-klyuch/hero.jpg);
   background-position:78% 50%;
