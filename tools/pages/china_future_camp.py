@@ -450,7 +450,7 @@ def page():
                        "1 поток · 10–17 января 2027",
                        "2 поток · 26 марта — 2 апреля 2027",
                        "8 дней"),
-                 photo="future")
+                 photo="future", meta_break=2)
             + body()
             + telegram(alt_section=True)
             + form(SLUG, NAME + " — форма на странице",

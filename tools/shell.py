@@ -149,10 +149,11 @@ def head(title, desc, slug, keywords=""):
 """ % {"title": attr(title), "desc": attr(desc), "slug": attr(slug), "kw": kw}
 
 
-def hero(h1, sub, crumb, meta="", photo=""):
+def hero(h1, sub, crumb, meta="", photo="", meta_break=0):
     """meta — строка «где и когда» под заголовком. Нужна там, где у поездки
     есть конкретные город и даты: их ищут первым делом, и в обычном абзаце
-    они теряются.
+    они теряются. meta_break — номер плашки, после которой на десктопе
+    начинается новая строка.
 
     photo — имя оформления с фотографией на фоне, например "beauty". Сам
     снимок подключается в `styles.css` правилом `.hero--shot-<имя>`:
@@ -160,8 +161,13 @@ def hero(h1, sub, crumb, meta="", photo=""):
     а сюда передаётся только имя. Пустая строка — обычный первый экран
     с градиентными пятнами и сеткой."""
     sub_html = ('    <p class="hero__sub">%s</p>\n' % sub) if sub else ""
+    meta_parts = []
+    for index, item in enumerate(meta, start=1):
+        if meta_break and index == meta_break + 1:
+            meta_parts.append('<span class="hero__meta-break" aria-hidden="true"></span>')
+        meta_parts.append('<span>%s</span>' % item)
     meta_html = ('    <p class="hero__meta">%s</p>\n'
-                 % " ".join('<span>%s</span>' % x for x in meta)) if meta else ""
+                 % " ".join(meta_parts)) if meta else ""
     # Поверх фотографии сетка превращается в рябь, поэтому вместо неё
     # затемняющая шторка — та же, что на первом экране главной.
     shot_cls = (" hero--shot hero--shot-%s" % photo) if photo else ""
