@@ -58,7 +58,7 @@ function client_ip(): string
 
 function log_event(string $event, array $context = []): void
 {
-    $directory = dirname(__DIR__, 2) . '/pd/lead-receiver';
+    $directory = __DIR__ . '/storage';
     if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
         return;
     }

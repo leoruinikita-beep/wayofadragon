@@ -49,7 +49,7 @@ function validation_error(string $field, string $detail): void
 
 function rate_limit_error(string $ip): ?string
 {
-    $directory = dirname(__DIR__, 2) . '/pd/lead-receiver/rate-limit';
+    $directory = __DIR__ . '/storage/rate-limit';
     if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
         return null;
     }
