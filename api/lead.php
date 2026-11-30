@@ -263,6 +263,13 @@ try {
     if ($data['gclid'] !== '') {
         $dealFields[$config['gclid_field'] ?? 'UF_CRM_GCLID'] = $data['gclid'];
     }
+    foreach (['utm_source' => 'UTM_SOURCE', 'utm_medium' => 'UTM_MEDIUM',
+        'utm_campaign' => 'UTM_CAMPAIGN', 'utm_content' => 'UTM_CONTENT',
+        'utm_term' => 'UTM_TERM'] as $inputField => $bitrixField) {
+        if ($data[$inputField] !== '') {
+            $dealFields[$bitrixField] = $data[$inputField];
+        }
+    }
 
     $dealId = bitrix_call($config, 'crm.deal.add', ['fields' => $dealFields]);
     log_event('lead_created', [
