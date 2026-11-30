@@ -17,5 +17,5 @@ try {
         'curl' => function_exists('curl_init'),
     ]);
 } catch (Throwable $error) {
-    json_response(500, ['ok' => false, 'error' => 'configuration_error']);
+    json_response(500, ['ok' => false, 'error' => 'configuration_error', 'detail' => $error->getMessage()]);
 }
