@@ -223,7 +223,7 @@ if ($rateError !== null) {
 $data = validate_lead($input);
 $data['source'] = $data['source'] !== '' ? $data['source'] : 'site';
 $data['source_name'] = $data['source_name'] !== '' ? $data['source_name'] : 'Сайт wayofadragon.com';
-$fullPhone = $data['country_code'] . ' ' . $data['phone'];
+$fullPhone = $data['country_code'] . $data['phone'];
 
 try {
     $config = load_config();
