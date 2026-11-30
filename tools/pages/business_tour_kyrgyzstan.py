@@ -44,10 +44,10 @@ WHY = [
 ]
 
 REGION = [
-    ("Казахстан", "Самый ёмкий рынок региона: потребители, деловые связи, логистика и развитая e-commerce-среда."),
-    ("Узбекистан", "Быстрорастущая экономика, интерес к новым товарам и возможности для производителей и поставщиков."),
-    ("Кыргызстан", "Точка для регистрации международной структуры, торговли и запуска онлайн-проектов."),
-    ("Таджикистан", "Формирующийся рынок, где растут потребительский спрос и предпринимательская активность."),
+    ("Казахстан", "Самый ёмкий рынок региона: потребители, деловые связи, логистика и развитая e-commerce-среда.", "kazakhstan.jpg", "Байтерек и городские огни Астаны, столицы Казахстана"),
+    ("Узбекистан", "Быстрорастущая экономика, интерес к новым товарам и возможности для производителей и поставщиков.", "uzbekistan.jpg", "Историческая архитектура и современный Ташкент, столица Узбекистана"),
+    ("Кыргызстан", "Точка для регистрации международной структуры, торговли и запуска онлайн-проектов.", "kyrgyzstan.jpg", "Бишкек и горы Тянь-Шаня, Кыргызстан"),
+    ("Таджикистан", "Формирующийся рынок, где растут потребительский спрос и предпринимательская активность.", "tajikistan.jpg", "Душанбе, столица Таджикистана: флаг и правительственные здания"),
 ]
 
 AUDIENCE = [
@@ -145,10 +145,13 @@ def body():
         <h3 class="card__title">%s</h3>
         <p class="card__note">%s</p>
       </article>""" % (title, text) for title, text in WHY)
-    region = "\n".join("""      <article class="card">
-        <h3 class="card__title">%s</h3>
-        <p class="card__note">%s</p>
-      </article>""" % (title, text) for title, text in REGION)
+    region = "\n".join("""      <article class="card card--shot">
+        <img src="/assets/img/business-tour-kyrgyzstan/%s" loading="lazy" decoding="async" alt="%s">
+        <div class="card__body">
+          <h3 class="card__title">%s</h3>
+          <p class="card__note">%s</p>
+        </div>
+      </article>""" % (image, alt, title, text) for title, text, image, alt in REGION)
     audience = "\n".join('        <li><span class="mark mark--yes" aria-hidden="true">✅</span>%s</li>'
                          % text for text in AUDIENCE)
     results = "\n".join('        <li><span class="mark mark--yes" aria-hidden="true">✅</span>%s</li>'
