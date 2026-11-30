@@ -19,7 +19,7 @@ function load_config(): array
     if (!is_file($path)) {
         throw new RuntimeException('Lead config is missing');
     }
-    $config = require $path;
+    $config = include $path;
     if (!is_array($config) || empty($config['bitrix_webhook'])) {
         throw new RuntimeException('Lead config is invalid');
     }
