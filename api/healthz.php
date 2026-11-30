@@ -10,9 +10,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 $override = getenv('LEAD_CONFIG');
 $path = $override ?: dirname(__DIR__, 2) . '/pd/lead-receiver/config.php';
+$configForDiagnostics = include $path;
 $diagnostics = [
     'config_exists' => is_file($path),
     'config_readable' => is_readable($path),
+    'config_type' => gettype($configForDiagnostics),
+    'config_keys' => is_array($configForDiagnostics) ? array_keys($configForDiagnostics) : [],
     'open_basedir' => ini_get('open_basedir'),
 ];
 
