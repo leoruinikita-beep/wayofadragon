@@ -34,6 +34,9 @@ SetEnvIf Host "^(www\.)?wayofadragon\.com$" SITE_IS_PRODUCTION
   RewriteRule ^kak-podobrat-perevodchika-v-Kitae$ /staty/kak-podobrat-perevodchika-v-kitae [R=301,L]
   RewriteRule ^zachem-uchastvovat-v-vystavkah-v-Kitae$ /staty/zachem-uchastvovat-v-vystavkah-v-kitae [R=301,L]
 
+  RewriteRule ^api/lead$ api/lead.php [L]
+  RewriteRule ^api/healthz$ api/healthz.php [L]
+
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
   RewriteCond %{REQUEST_URI} !=/404.html
   RewriteRule ^(.+)\.html$ /$1 [R=301,L]

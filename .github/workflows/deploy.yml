@@ -20,10 +20,37 @@ jobs:
         with:
           python-version: '3.x'
 
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
       - name: Verify generated pages
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 tools/make-pages.py
           git diff --exit-code
+
+      - name: Check PHP syntax
+        run: find api -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Smoke-test PHP API
+        run: |
+          mkdir -p /tmp/lead-config
+          printf '%s\n' '<?php return ["bitrix_webhook" => "https://example.invalid/"];' > /tmp/lead-config/config.php
+          export LEAD_CONFIG=/tmp/lead-config/config.php
+          php -S 127.0.0.1:8083 -t . > /tmp/wayofadragon-php.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          curl -fsS http://127.0.0.1:8083/api/healthz.php | grep -F '"ok":true'
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8083/api/lead.php)
+          test "$code" = 422
+          response=$(curl -fsS -H 'Content-Type: application/json' \
+            -d '{"website":"bot"}' http://127.0.0.1:8083/api/lead.php)
+          echo "$response" | grep -F '"ok":true'
+          echo "$response" | grep -Fv 'deal_id'
 
       - name: Smoke-test local site
         run: |
@@ -95,7 +122,7 @@ jobs:
         env:
           TIMEWEB_SITE_URL: ${{ secrets.TIMEWEB_SITE_URL }}
         run: |
-          for path in / /prorabotka-marshruta /china-interior-%26-furniture-tour; do
+          for path in / /prorabotka-marshruta /china-interior-%26-furniture-tour /api/healthz; do
             curl -fsS -o /dev/null "${TIMEWEB_SITE_URL}${path}"
           done
           code=$(curl -s -o /dev/null -w '%{http_code}' "${TIMEWEB_SITE_URL}/not-found")
