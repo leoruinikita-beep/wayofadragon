@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 }
 
 $override = getenv('LEAD_CONFIG');
-$path = $override ?: dirname(__DIR__, 2) . '/pd/lead-receiver/config.php';
+$path = $override ?: __DIR__ . '/config.php';
 $configForDiagnostics = include $path;
 $configContents = @file_get_contents($path);
 $diagnostics = [

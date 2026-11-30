@@ -15,7 +15,7 @@ function json_response(int $status, array $payload): void
 function load_config(): array
 {
     $override = getenv('LEAD_CONFIG');
-    $path = $override ?: dirname(__DIR__, 2) . '/pd/lead-receiver/config.php';
+    $path = $override ?: __DIR__ . '/config.php';
     if (!is_file($path)) {
         throw new RuntimeException('Lead config is missing');
     }

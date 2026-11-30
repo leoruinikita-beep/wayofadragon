@@ -3,6 +3,10 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 AddDefaultCharset utf-8
 
+<Files "config.php">
+  Require all denied
+</Files>
+
 SetEnvIf Host "^(www\.)?wayofadragon\.com$" SITE_IS_PRODUCTION
 
 <IfModule mod_headers.c>
