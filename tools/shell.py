@@ -12,7 +12,7 @@
 
 WA  = "https://wa.me/79092293889"
 TG  = "https://t.me/dragway_ekaterina"
-MAX = "https://max.ru/u/f9LHodD0cOLJghUMjYHzYvhxPWv4-Bgj9JdaTHhl80eqgg8djvwqUAbwliE"
+MAX = "https://max.ru/u/f9LHodD0cOIBwNx83hbpvZpSLdPtDsxFAkGDUrPYBkX1c6kwoDPMb2eTlP0"
 TG_CHANNEL = "https://t.me/+F19dYGrpG6RkMjBi"
 
 ARROW = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">'

@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
 
   /* Мессенджеры для кнопок связи */
   telegram: 'https://t.me/dragway_ekaterina',
-  max:      'https://max.ru/u/f9LHodD0cOLJghUMjYHzYvhxPWv4-Bgj9JdaTHhl80eqgg8djvwqUAbwliE',
+  max:      'https://max.ru/u/f9LHodD0cOIBwNx83hbpvZpSLdPtDsxFAkGDUrPYBkX1c6kwoDPMb2eTlP0',
   tgChannel:'https://t.me/+F19dYGrpG6RkMjBi',
 
   /* Онлайн-консультант «Лиза» — тот же сервис, что на wayofadragon.global.
