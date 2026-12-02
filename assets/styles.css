@@ -419,6 +419,14 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
   .hero--shot-korea{ background-position:50% 50%; }
 }
 
+.hero--shot-visa{
+  background-image:url(img/visa/hero.jpg);
+  background-position:70% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-visa{ background-position:50% 50%; }
+}
+
 /* Бьюти-тур: Гуанчжоу на закате — мост Лиде и подсвеченная Кантонская башня.
    На телефоне кадр сдвинут вправо, чтобы в узкую полосу попала башня,
    на широком экране опущен вниз — к огням набережной. */
