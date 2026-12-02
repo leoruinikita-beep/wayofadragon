@@ -118,6 +118,21 @@ jobs:
             -e "ssh -p $port -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20" \
             .release/ "$TIMEWEB_FTP_USER@$TIMEWEB_FTP_HOST:$TIMEWEB_FTP_DIR/"
 
+      - name: Remove retired offer page
+        env:
+          TIMEWEB_FTP_HOST: ${{ secrets.TIMEWEB_FTP_HOST }}
+          TIMEWEB_FTP_USER: ${{ secrets.TIMEWEB_FTP_USER }}
+          TIMEWEB_FTP_PASSWORD: ${{ secrets.TIMEWEB_FTP_PASSWORD }}
+          TIMEWEB_FTP_DIR: ${{ secrets.TIMEWEB_FTP_DIR }}
+          TIMEWEB_SSH_PORT: ${{ secrets.TIMEWEB_SSH_PORT }}
+        run: |
+          port="${TIMEWEB_SSH_PORT:-22}"
+          export SSHPASS="$TIMEWEB_FTP_PASSWORD"
+          sshpass -e ssh -p "$port" \
+            -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 \
+            "$TIMEWEB_FTP_USER@$TIMEWEB_FTP_HOST" \
+            "rm -f -- '$TIMEWEB_FTP_DIR/dogovor-oferta-kr.html'"
+
       - name: Smoke-test deployed site
         env:
           TIMEWEB_SITE_URL: ${{ secrets.TIMEWEB_SITE_URL }}
@@ -126,4 +141,6 @@ jobs:
             curl -fsS -o /dev/null "${TIMEWEB_SITE_URL}${path}"
           done
           code=$(curl -s -o /dev/null -w '%{http_code}' "${TIMEWEB_SITE_URL}/not-found")
+          test "$code" = 404
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${TIMEWEB_SITE_URL}/dogovor-oferta-kr")
           test "$code" = 404
