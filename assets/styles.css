@@ -779,11 +779,20 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
 
 .socials{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
 .socials a{
+  position:relative;
   width:42px; height:42px; display:grid; place-items:center;
   border:1px solid var(--line); border-radius:12px; color:var(--text-dim);
   transition:border-color .25s, color .25s, transform .25s var(--ease);
 }
 .socials a:hover{ border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
+.socials__mark{
+  position:absolute; top:2px; right:5px; color:var(--gold);
+  font-size:15px; font-weight:700; line-height:1; pointer-events:none;
+}
+.socials + .social-note{
+  max-width:360px; margin:10px 0 0; color:var(--text-dim);
+  font-size:11px; line-height:1.5;
+}
 
 /* ---------- плавающие кнопки ---------- */
 
