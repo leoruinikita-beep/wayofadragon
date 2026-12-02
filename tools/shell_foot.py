@@ -167,8 +167,10 @@ def foot(page_name, jsonld=""):
 </div>
 %(ld)s
 <script src="/assets/config.js"></script>
+<script src="/assets/metrika.js" defer></script>
 <script src="/assets/app.js" defer></script>
 <script src="/assets/chat.js" defer></script>
+<noscript><div><img src="https://mc.yandex.ru/watch/94556308" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
 """ % {"page": attr(page_name), "wa": WA, "tg": TG, "mx": MAX, "tgch": TG_CHANNEL, "ld": ld}
