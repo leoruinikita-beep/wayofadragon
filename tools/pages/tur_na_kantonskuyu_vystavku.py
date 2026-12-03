@@ -418,7 +418,7 @@ def page():
                  meta=("Гуанчжоу", "1 этап · 13–19 апреля 2027",
                        "2 этап · 21–27 апреля 2027",
                        "3 этап · 29 апреля — 5 мая 2027"),
-                 photo="canton")
+                 photo="canton", meta_break=1)
             + body()
             + telegram(alt_section=False)
             + form(SLUG, NAME + " — форма на странице",
