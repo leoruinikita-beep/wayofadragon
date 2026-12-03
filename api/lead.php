@@ -260,6 +260,7 @@ try {
         'TITLE' => 'Сайт · ' . $data['source_name'] . ' · ' . $data['name'],
         'COMMENTS' => lead_comments($data, $fullPhone, $ip),
         'UF_CRM_1776778649205' => 'https://wayofadragon.com',
+        'UF_CRM_DEAL_AMO_LNVUEDRBCKLPMRZE' => 117,
     ];
     if ($data['gclid'] !== '') {
         $dealFields[$config['gclid_field'] ?? 'UF_CRM_GCLID'] = $data['gclid'];

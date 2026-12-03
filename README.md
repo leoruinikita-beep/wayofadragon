@@ -148,7 +148,9 @@ Cloudflare Pages и Netlify отдают `foo.html` по адресу `/foo` с�
    передаются в стандартные поля сделки `UTM_SOURCE`, `UTM_MEDIUM`,
    `UTM_CAMPAIGN`, `UTM_CONTENT`, `UTM_TERM`, а `gclid` — в отдельное
    пользовательское поле. В поле сделки `UF_CRM_1776778649205` («Адрес сайта»)
-   записывается `https://wayofadragon.com`. Проверка API: `/api/healthz`.
+   записывается `https://wayofadragon.com`. В списочном поле
+   `UF_CRM_DEAL_AMO_LNVUEDRBCKLPMRZE` выбирается вариант с ID `117`.
+   Проверка API: `/api/healthz`.
 
 2. **Внутренние страницы, на которые уже стоят ссылки.** Осталось 3, сейчас их
    нет, и по ним отдаётся честная 404. Публиковать сайт с битыми ссылками нельзя.
