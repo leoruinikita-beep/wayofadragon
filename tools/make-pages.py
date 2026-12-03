@@ -56,6 +56,46 @@ SERVICE_LD = """{
   }
 }"""
 
+ARTICLE_LD = """{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "%(name)s",
+  "description": "%(desc)s",
+  "url": "https://wayofadragon.com/%(slug)s",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://wayofadragon.com/%(slug)s"
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "%(image)s",
+    "width": 1200,
+    "height": 630
+  },
+  "dateModified": "%(modified)s",
+  "inLanguage": "ru-RU",
+  "author": {
+    "@type": "Organization",
+    "name": "Путь дракона",
+    "url": "https://wayofadragon.com/"
+  },
+  "publisher": {
+    "@type": "TravelAgency",
+    "name": "Путь дракона",
+    "legalName": "Общество с ограниченной ответственностью «Путь дракона»",
+    "url": "https://wayofadragon.com/",
+    "taxID": "7708428170",
+    "email": "info@wayofadragon.com",
+    "telephone": "+7 909 229 38 89",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://wayofadragon.com/icon-512.png",
+      "width": 512,
+      "height": 512
+    }
+  }
+}"""
+
 made = []
 for mod_name in PAGES:
     try:
@@ -67,8 +107,18 @@ for mod_name in PAGES:
     # статей файл staty/index.html, а адрес — /staty/. Модуль может
     # переопределить его через CANONICAL, иначе берётся SLUG.
     url = getattr(m, "CANONICAL", m.SLUG)
-    ld = SERVICE_LD % {"name": m.NAME, "desc": m.DESC.replace('"', "'"), "slug": url}
-    html = (head(m.TITLE, m.DESC, url, getattr(m, "KEYWORDS", ""))
+    values = {"name": m.NAME, "desc": m.DESC.replace('"', "'"), "slug": url}
+    image = getattr(m, "IMAGE", "")
+    modified = getattr(m, "MODIFIED", "")
+    if image:
+        values.update(image="https://wayofadragon.com" + image,
+                      modified=modified)
+        ld = ARTICLE_LD % values
+    else:
+        ld = SERVICE_LD % values
+    html = (head(m.TITLE, m.DESC, url, getattr(m, "KEYWORDS", ""),
+                 image=image, image_alt=getattr(m, "IMAGE_ALT", ""),
+                 modified=modified)
             + m.page()
             + foot(m.NAME, ld))
     out = os.path.join(ROOT, m.SLUG + ".html")

@@ -67,8 +67,26 @@ def actions(lead_title):
             'data-title="%s">Оставить заявку</button>\n%s\n      </div>' % (lead_title, messengers()))
 
 
-def head(title, desc, slug, keywords=""):
+def head(title, desc, slug, keywords="", image="", image_alt="", modified=""):
     kw = '\n<meta name="keywords" content="%s">' % attr(keywords) if keywords else ""
+    og_type = "website"
+    og_image = "https://wayofadragon.com/icon-512.png"
+    article_meta = ""
+    twitter_image = ""
+    if image:
+        og_type = "article"
+        og_image = ("https://wayofadragon.com" + image
+                    if image.startswith("/") else image)
+        escaped_alt = attr(image_alt)
+        article_meta = ("\n<meta property=\"og:image:type\" content=\"image/jpeg\">"
+                        "\n<meta property=\"og:image:width\" content=\"1200\">"
+                        "\n<meta property=\"og:image:height\" content=\"630\">"
+                        "\n<meta property=\"og:image:alt\" content=\"%s\">" % escaped_alt)
+        if modified:
+            article_meta += '\n<meta property="article:modified_time" content="%s">' % attr(modified)
+        twitter_image = ("\n<meta name=\"twitter:image\" content=\"%s\">"
+                         "\n<meta name=\"twitter:image:alt\" content=\"%s\">"
+                         % (og_image, escaped_alt))
     return """<!doctype html>
 <html lang="ru">
 <head>
@@ -78,14 +96,14 @@ def head(title, desc, slug, keywords=""):
 <meta name="description" content="%(desc)s">%(kw)s
 <link rel="canonical" href="https://wayofadragon.com/%(slug)s">
 
-<meta property="og:type" content="website">
+<meta property="og:type" content="%(og_type)s">
 <meta property="og:site_name" content="Путь дракона">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://wayofadragon.com/%(slug)s">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
-<meta property="og:image" content="https://wayofadragon.com/icon-512.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="%(og_image)s">%(article_meta)s
+<meta name="twitter:card" content="summary_large_image">%(twitter_image)s
 
 <meta name="theme-color" content="#08090d">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -146,7 +164,9 @@ def head(title, desc, slug, keywords=""):
 </div>
 
 <main id="main">
-""" % {"title": attr(title), "desc": attr(desc), "slug": attr(slug), "kw": kw}
+""" % {"title": attr(title), "desc": attr(desc), "slug": attr(slug), "kw": kw,
+          "og_type": og_type, "og_image": attr(og_image),
+          "article_meta": article_meta, "twitter_image": twitter_image}
 
 
 def hero(h1, sub, crumb, meta="", photo="", meta_break=0):
