@@ -1,8 +1,11 @@
 /* ==========================================================================
    Онлайн-консультант «Лиза»
    Тот же сервис, что на wayofadragon.global: POST /chat, GET /history,
-   POST /new. Ключей и токенов здесь нет — сессия держится серверной cookie,
-   поэтому запросы идут с credentials: 'include'.
+   POST /new. Ключей и паролей здесь нет. Cookie сервиса живёт на домене
+   wayofadragon.global и сюда не доходит, поэтому сервис отдаёт номер
+   разговора (session_token), а виджет хранит его в localStorage и шлёт
+   заголовком X-Liza-Session — так Лиза помнит разговор между сообщениями
+   (как на olegochina.global). Правка 04.12.2026.
 
    Пока в assets/config.js не задан chatEndpoint, виджет не появляется вовсе.
    ========================================================================== */
@@ -23,6 +26,23 @@
      как домен добавят в белый список сервиса. В панели висит заметная плашка,
      так что незаметно в бой такой режим не уедет. */
   var ДЕМО = API === 'demo';
+
+  /* Номер разговора для сайтов вне домена wayofadragon.global */
+  var КЛЮЧ_СЕССИИ = 'wodLizaSession';
+
+  function заголовки(доп) {
+    var h = { 'X-Liza-Widget': '1' };
+    var t = память(КЛЮЧ_СЕССИИ);
+    if (t) { h['X-Liza-Session'] = t; }
+    if (доп) { for (var k in доп) { h[k] = доп[k]; } }
+    return h;
+  }
+
+  function запомнитьСессию(j) {
+    if (j && typeof j.session_token === 'string' && j.session_token) {
+      память(КЛЮЧ_СЕССИИ, j.session_token);
+    }
+  }
 
   var ждём = false, историяЗагружена = false, подсказкаДана = false;
 
@@ -204,9 +224,10 @@
     if (историяЗагружена) { return; }
     историяЗагружена = true;
     if (ДЕМО) { приветствие(); return; }
-    fetch(API + '/history', { credentials: 'include', headers: { 'X-Liza-Widget': '1' } })
+    fetch(API + '/history', { credentials: 'include', headers: заголовки() })
       .then(function (r) { return r.json(); })
       .then(function (j) {
+        запомнитьСессию(j);
         if (j && j.ok && j.messages && j.messages.length) {
           подсказкаДана = true;                       /* разговор уже шёл */
           j.messages.forEach(function (m) {
@@ -255,12 +276,12 @@
     fetch(API + '/chat', {
       method: 'POST',
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json', 'X-Liza-Widget': '1' },
+      headers: заголовки({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(тело)
     })
       .then(function (r) {
         return r.json()
-          .then(function (j) { return { код: r.status, тело: j }; })
+          .then(function (j) { запомнитьСессию(j); return { код: r.status, тело: j }; })
           .catch(function () { return { код: r.status, тело: null }; });
       })
       .then(function (res) {
@@ -351,10 +372,12 @@
     if (ждём) { return; }
     fetch(API + '/new', {
       method: 'POST', credentials: 'include',
-      headers: { 'Content-Type': 'application/json', 'X-Liza-Widget': '1' },
+      headers: заголовки({ 'Content-Type': 'application/json' }),
       body: '{}'
     })
-      .then(function () {
+      .then(function (r) { return r.json().catch(function () { return null; }); })
+      .then(function (j) {
+        запомнитьСессию(j);
         body.innerHTML = '';
         подсказкаДана = false;
         приветствие();
