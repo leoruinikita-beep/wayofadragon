@@ -11,7 +11,7 @@
 """
 
 WA  = "https://wa.me/79092293889"
-TG  = "https://t.me/dragway_ekaterina"
+TG  = "https://t.me/consultant_pd_bot?start=main"
 MAX = "https://max.ru/u/f9LHodD0cOIBwNx83hbpvZpSLdPtDsxFAkGDUrPYBkX1c6kwoDPMb2eTlP0"
 TG_CHANNEL = "https://t.me/+F19dYGrpG6RkMjBi"
 

@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   leadEndpoint: '/api/lead',
 
   /* Мессенджеры для кнопок связи */
-  telegram: 'https://t.me/dragway_ekaterina',
+  telegram: 'https://t.me/consultant_pd_bot?start=main',
   max:      'https://max.ru/u/f9LHodD0cOIBwNx83hbpvZpSLdPtDsxFAkGDUrPYBkX1c6kwoDPMb2eTlP0',
   tgChannel:'https://t.me/+F19dYGrpG6RkMjBi',
 
