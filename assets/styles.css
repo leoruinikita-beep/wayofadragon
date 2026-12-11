@@ -629,6 +629,8 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
 }
 @media (min-width:900px){ .tg{ grid-template-columns:1.1fr .9fr; gap:48px; } }
 .tg h2{ font-size:clamp(22px,2.6vw,30px); margin-bottom:14px; }
+.tg--compact .lead{ font-size:15px; line-height:1.55; }
+.tg--compact .lead + .lead{ margin-top:12px; }
 .tg__list{ list-style:none; margin:0 0 26px; padding:0; display:grid; gap:10px; }
 .tg__list li{ position:relative; padding-left:26px; color:var(--text-dim); font-size:15.5px; }
 .tg__list li::before{ content:"◆"; position:absolute; left:0; color:#2aabee; font-size:11px; top:4px; }

@@ -250,7 +250,7 @@ def intro(photo, alt):
 
 def telegram(alt_section=True, channel=None, heading=None, lead=None,
              items=None, button="Подписаться!", qr=True, qr_alt=None,
-             qr_src="/assets/img/tg-qr.png"):
+             qr_src="/assets/img/tg-qr.png", compact=False):
     """Блок подписки на Telegram.
 
     По умолчанию — общий канал «Пути дракона». У отдельных услуг бывает свой
@@ -261,6 +261,8 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
     heading = heading or ("Хотите получать проверенную информацию из Китая "
                           "без фейков и рекламного шума?")
     lead = lead or "Подпишитесь на наш Telegram-канал:"
+    lead_items = lead if isinstance(lead, (list, tuple)) else [lead]
+    lead_html = "\n".join('        <p class="lead">%s</p>' % item for item in lead_items)
     if items is None:
         items = ["свежие новости,", "советы,", "визовые обновления,",
                  "обзоры выставок,", "практические кейсы и инсайды из первых рук"]
@@ -279,10 +281,10 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
     return """
 <section class="section%(alt)s">
   <div class="wrap">
-    <div class="tg reveal">
+    <div class="tg reveal%(compact)s">
       <div>
         <h2>%(heading)s</h2>
-        <p class="lead">%(lead)s</p>
+%(lead)s
 %(items)s
       </div>
       <div class="tg__cta">
@@ -291,7 +293,8 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
     </div>
   </div>
 </section>
-""" % {"alt": " section--alt" if alt_section else "", "heading": heading, "lead": lead,
+""" % {"alt": " section--alt" if alt_section else "", "heading": heading, "lead": lead_html,
+       "compact": " tg--compact" if compact else "",
        "items": list_html, "qr": qr_html, "channel": channel, "button": button}
 
 
