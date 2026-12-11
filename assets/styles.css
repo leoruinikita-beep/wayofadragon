@@ -1227,6 +1227,7 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
 .facts--grid{ grid-template-columns:1fr; }
 @media (min-width:640px){ .facts--grid{ grid-template-columns:repeat(2,1fr); } }
 @media (min-width:1000px){ .facts--grid{ grid-template-columns:repeat(3,1fr); } }
+@media (min-width:1000px){ .facts--grid.facts--four{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
 .facts--grid .fact b{ font-size:clamp(19px,2.2vw,24px); }
 
 .card__icon{ font-size:30px; line-height:1; }

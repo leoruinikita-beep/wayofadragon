@@ -169,7 +169,8 @@ def head(title, desc, slug, keywords="", image="", image_alt="", modified=""):
           "article_meta": article_meta, "twitter_image": twitter_image}
 
 
-def hero(h1, sub, crumb, meta="", photo="", meta_break=0):
+def hero(h1, sub, crumb, meta="", photo="", meta_break=0,
+         cta_label="", cta_title=""):
     """meta — строка «где и когда» под заголовком. Нужна там, где у поездки
     есть конкретные город и даты: их ищут первым делом, и в обычном абзаце
     они теряются. meta_break — номер плашки, после которой на десктопе
@@ -193,6 +194,12 @@ def hero(h1, sub, crumb, meta="", photo="", meta_break=0):
     shot_cls = (" hero--shot hero--shot-%s" % photo) if photo else ""
     bg_html = ('<div class="hero__shade"></div>' if photo
                else '<div class="hero__grid"></div>')
+    primary_html = ('      <button class="btn btn--primary" type="button" '
+                    'data-modal="modal-price">Скачать прайс-лист</button>')
+    if cta_label:
+        primary_html = ('      <button class="btn btn--primary" type="button" '
+                        'data-modal="modal-lead" data-title="%s">%s</button>'
+                        % (attr(cta_title or cta_label), cta_label))
     return """
 <section class="hero hero--inner%(shot)s">
   <div class="hero__bg" aria-hidden="true">%(bg)s</div>
@@ -208,7 +215,7 @@ def hero(h1, sub, crumb, meta="", photo="", meta_break=0):
     <h1 class="hero__title hero__title--inner">%(h1)s</h1>
 %(meta)s%(sub)s
     <div class="hero__actions">
-      <button class="btn btn--primary" type="button" data-modal="modal-price">Скачать прайс-лист</button>
+%(primary)s
       <a class="btn btn--ghost" href="%(wa)s" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">%(iwa)s<span class="lbl-long">Написать в WhatsApp</span><span class="lbl-short">WhatsApp</span></a>
       <a class="btn btn--ghost" href="%(tg)s" target="_blank" rel="noopener" aria-label="Написать в Telegram">%(itg)s<span class="lbl-long">Написать в Telegram</span><span class="lbl-short">Telegram</span></a>
       <a class="btn btn--ghost" href="%(mx)s" target="_blank" rel="noopener" aria-label="Написать в Max">%(imx)s<span class="lbl-long">Написать в Max</span><span class="lbl-short">Max</span></a>
@@ -216,7 +223,7 @@ def hero(h1, sub, crumb, meta="", photo="", meta_break=0):
   </div>
 </section>
 """ % {"h1": h1, "sub": sub_html, "meta": meta_html, "crumb": crumb,
-       "shot": shot_cls, "bg": bg_html,
+       "shot": shot_cls, "bg": bg_html, "primary": primary_html,
        "wa": WA, "tg": TG, "mx": MAX,
        "iwa": ICON_WA, "itg": ICON_TG, "imx": ICON_MAX}
 
@@ -242,13 +249,14 @@ def intro(photo, alt):
 
 
 def telegram(alt_section=True, channel=None, heading=None, lead=None,
-             items=None, button="Подписаться!", qr=True, qr_alt=None):
+             items=None, button="Подписаться!", qr=True, qr_alt=None,
+             qr_src="/assets/img/tg-qr.png"):
     """Блок подписки на Telegram.
 
     По умолчанию — общий канал «Пути дракона». У отдельных услуг бывает свой
     канал (например, дайв-ретрит ведёт @dive_philippines) — тогда передаём
-    channel и свои тексты. QR отключается параметром qr=False: картинка кода
-    есть только для основного канала."""
+    channel и свои тексты. QR отключается параметром qr=False, а путь и подпись
+    изображения меняются через qr_src и qr_alt."""
     channel = channel or TG_CHANNEL
     heading = heading or ("Хотите получать проверенную информацию из Китая "
                           "без фейков и рекламного шума?")
@@ -256,14 +264,18 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
     if items is None:
         items = ["свежие новости,", "советы,", "визовые обновления,",
                  "обзоры выставок,", "практические кейсы и инсайды из первых рук"]
-    list_html = "\n".join("          <li>%s</li>" % i for i in items)
+    list_html = ""
+    if items:
+        list_html = ('        <ul class="tg__list">\n'
+                     + "\n".join("          <li>%s</li>" % i for i in items)
+                     + '\n        </ul>')
     qr_html = ('        <figure class="tg__qr">\n'
-               '          <img src="/assets/img/tg-qr.png" width="220" height="220" '
+               '          <img src="%s" width="220" height="220" '
                'loading="lazy" decoding="async"\n'
                '               alt="%s">\n'
                '          <figcaption>Наведите камеру телефона</figcaption>\n'
                '        </figure>\n'
-               % (qr_alt or "QR-код со ссылкой на Telegram-канал «Путь дракона»")) if qr else ""
+               % (qr_src, qr_alt or "QR-код со ссылкой на Telegram-канал «Путь дракона»")) if qr else ""
     return """
 <section class="section%(alt)s">
   <div class="wrap">
@@ -271,9 +283,7 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
       <div>
         <h2>%(heading)s</h2>
         <p class="lead">%(lead)s</p>
-        <ul class="tg__list">
 %(items)s
-        </ul>
       </div>
       <div class="tg__cta">
 %(qr)s        <a class="btn btn--primary" href="%(channel)s" target="_blank" rel="noopener">%(button)s</a>

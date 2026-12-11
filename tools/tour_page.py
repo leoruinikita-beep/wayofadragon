@@ -20,12 +20,13 @@ def _cards(items, four=False):
     return '    <div class="%s reveal">\n%s\n    </div>' % (cls, inner)
 
 
-def _facts(items):
+def _facts(items, four=False):
     inner = "\n".join("""      <div class="fact">
         <b>%s</b>
         <span>%s</span>
       </div>""" % (b, s) for b, s in items)
-    return '    <div class="facts facts--grid reveal">\n%s\n    </div>' % inner
+    cls = "facts facts--grid facts--four" if four else "facts facts--grid"
+    return '    <div class="%s reveal">\n%s\n    </div>' % (cls, inner)
 
 
 def _steps(items):
@@ -132,6 +133,7 @@ RENDER = {
     "cards": lambda v: _cards(v),
     "cards4": lambda v: _cards(v, four=True),
     "facts": _facts,
+    "facts4": lambda v: _facts(v, four=True),
     "steps": _steps,
     "checks": _checks,
     "plain": _plain,
