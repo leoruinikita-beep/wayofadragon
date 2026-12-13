@@ -170,7 +170,7 @@ def head(title, desc, slug, keywords="", image="", image_alt="", modified=""):
 
 
 def hero(h1, sub, crumb, meta="", photo="", meta_break=0,
-         cta_label="", cta_title=""):
+         cta_label="", cta_title="", sub_compact=False):
     """meta — строка «где и когда» под заголовком. Нужна там, где у поездки
     есть конкретные город и даты: их ищут первым делом, и в обычном абзаце
     они теряются. meta_break — номер плашки, после которой на десктопе
@@ -181,7 +181,10 @@ def hero(h1, sub, crumb, meta="", photo="", meta_break=0,
     inline-стили запрещены CSP, поэтому адрес картинки живёт в стилях,
     а сюда передаётся только имя. Пустая строка — обычный первый экран
     с градиентными пятнами и сеткой."""
-    sub_html = ('    <p class="hero__sub">%s</p>\n' % sub) if sub else ""
+    sub_items = sub if isinstance(sub, (list, tuple)) else [sub]
+    sub_class = "hero__sub hero__sub--compact" if sub_compact else "hero__sub"
+    sub_html = ("\n".join('    <p class="%s">%s</p>' % (sub_class, item)
+                         for item in sub_items) + '\n') if sub else ""
     meta_parts = []
     for index, item in enumerate(meta, start=1):
         if meta_break and index == meta_break + 1:

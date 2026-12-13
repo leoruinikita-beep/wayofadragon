@@ -956,6 +956,10 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
   max-width:19ch;
 }
 .hero--inner .hero__sub{ font-size:clamp(16px,1.8vw,21px); max-width:62ch; }
+.hero--inner .hero__sub--compact{
+  font-size:clamp(15px,1.5vw,17px); margin-bottom:12px;
+}
+.hero--inner .hero__sub--compact:last-of-type{ margin-bottom:clamp(18px,3vh,28px); }
 
 .prose{ max-width:72ch; }
 .prose p{ color:var(--text-dim); font-size:clamp(16px,1.7vw,19px); margin:0 0 16px; }
