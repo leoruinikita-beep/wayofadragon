@@ -54,6 +54,14 @@ def _plain(items):
     return '    <ul class="checks reveal">\n%s\n    </ul>' % inner
 
 
+def _numbered(items):
+    rows = []
+    for index, text in enumerate(items, 1):
+        rows.append('        <li><span class="checks__num" aria-hidden="true">%02d</span>'
+                    '<span>%s</span></li>' % (index, text))
+    return '    <ol class="checks checks--premium reveal">\n%s\n    </ol>' % "\n".join(rows)
+
+
 def _faq(items):
     """Вопросы и ответы на <details>. Без скриптов: раскрытие — силами
     браузера, значит работает и при отключённом JS, и не требует правок CSP.
@@ -137,6 +145,7 @@ RENDER = {
     "steps": _steps,
     "checks": _checks,
     "plain": _plain,
+    "numbered": _numbered,
     "faq": _faq,
     "html": lambda v: v,
 }
