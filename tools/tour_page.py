@@ -54,12 +54,13 @@ def _plain(items):
     return '    <ul class="checks reveal">\n%s\n    </ul>' % inner
 
 
-def _numbered(items):
+def _numbered(items, compact=False):
     rows = []
     for index, text in enumerate(items, 1):
         rows.append('        <li><span class="checks__num" aria-hidden="true">%02d</span>'
                     '<span>%s</span></li>' % (index, text))
-    return '    <ol class="checks checks--premium reveal">\n%s\n    </ol>' % "\n".join(rows)
+    cls = "checks checks--premium checks--compact" if compact else "checks checks--premium"
+    return '    <ol class="%s reveal">\n%s\n    </ol>' % (cls, "\n".join(rows))
 
 
 def _faq(items):
@@ -146,6 +147,7 @@ RENDER = {
     "checks": _checks,
     "plain": _plain,
     "numbered": _numbered,
+    "numbered-compact": lambda v: _numbered(v, compact=True),
     "faq": _faq,
     "html": lambda v: v,
 }
