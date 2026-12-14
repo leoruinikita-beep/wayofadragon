@@ -170,8 +170,18 @@ SECTIONS = [
                "Развитая инфраструктура кампуса",
                "Понятная и предсказуемая процедура приёма",
                "Расположение в крупных городах"],
-     "after": '    <p class="pullout reveal">Вуз подбираем не по громкости имени, '
-              'а под цели, уровень подготовки и возможности абитуриента</p>'},
+     "after": '''    <p class="pullout reveal">Вуз подбираем не по громкости имени, а под цели, уровень подготовки и возможности абитуриента</p>
+    <div class="photos photos--three photos--swipe reveal">
+      <figure class="shot"><img src="/assets/img/postupi-v-kitaj/kampus-4.jpg"
+           width="1200" height="675" loading="lazy" decoding="async"
+           alt="Современные учебные корпуса китайского университета среди зелени"></figure>
+      <figure class="shot"><img src="/assets/img/postupi-v-kitaj/kampus-5.jpg"
+           width="1200" height="675" loading="lazy" decoding="async"
+           alt="Архитектура кампуса китайского университета"></figure>
+      <figure class="shot"><img src="/assets/img/postupi-v-kitaj/kampus-6.jpg"
+           width="1200" height="675" loading="lazy" decoding="async"
+           alt="Озеро и учебные корпуса на территории китайского университета"></figure>
+    </div>'''},
 
     {"kind": "numbered-compact", "eyebrow": "Под ключ",
      "title": "Что входит в сопровождение",

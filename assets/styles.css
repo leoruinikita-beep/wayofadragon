@@ -1062,6 +1062,14 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
 .photos--three{ grid-template-columns:1fr; }
 @media (min-width:640px){ .photos--three{ grid-template-columns:repeat(2,1fr); } }
 @media (min-width:1000px){ .photos--three{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:639px){
+  .photos--swipe{
+    grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:85%;
+    gap:14px; overflow-x:auto; overscroll-behavior-inline:contain;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:10px;
+  }
+  .photos--swipe .shot{ scroll-snap-align:start; }
+}
 
 /* внутри .split отступ сверху не нужен, самостоятельным блоком — нужен */
 .photos--pair{ grid-template-columns:1fr; }
