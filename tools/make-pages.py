@@ -118,7 +118,8 @@ for mod_name in PAGES:
         ld = SERVICE_LD % values
     html = (head(m.TITLE, m.DESC, url, getattr(m, "KEYWORDS", ""),
                  image=image, image_alt=getattr(m, "IMAGE_ALT", ""),
-                 modified=modified)
+                 modified=modified,
+                 body_class=getattr(m, "BODY_CLASS", ""))
             + m.page()
             + foot(m.NAME, ld))
     out = os.path.join(ROOT, m.SLUG + ".html")

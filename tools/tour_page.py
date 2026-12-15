@@ -79,11 +79,11 @@ def _faq(items):
             '    <div class="faq reveal">\n%s\n    </div>' % inner)
 
 
-def section(eyebrow, title, lead, content, alt=False, cta=None):
+def section(eyebrow, title, lead, content, alt=False, cta=None, class_name=""):
     lead_html = '      <p class="lead">%s</p>\n' % lead if lead else ""
     cta_html = "\n%s\n" % cta if cta else ""
     return """
-<section class="section%(alt)s">
+<section class="section%(alt)s%(class_name)s">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">%(eyebrow)s</span>
@@ -93,7 +93,8 @@ def section(eyebrow, title, lead, content, alt=False, cta=None):
 %(cta)s  </div>
 </section>
 """ % {"alt": " section--alt" if alt else "", "eyebrow": eyebrow, "title": title,
-       "lead": lead_html, "content": content, "cta": cta_html}
+       "lead": lead_html, "content": content, "cta": cta_html,
+       "class_name": (" " + class_name) if class_name else ""}
 
 
 def build(c):
@@ -156,13 +157,17 @@ RENDER = {
 def compose(sections):
     """sections — список словарей:
     {kind, eyebrow, title, lead, items, alt, cta, after}
-    kind — ключ из RENDER; after — произвольная разметка после блока."""
+    kind — ключ из RENDER; after — произвольная разметка после блока.
+    kind=raw — готовая секция из поля html."""
     out = []
     for i, sec in enumerate(sections):
+        if sec["kind"] == "raw":
+            out.append(sec["html"])
+            continue
         content = RENDER[sec["kind"]](sec["items"])
         if sec.get("after"):
             content += "\n" + sec["after"]
         out.append(section(sec.get("eyebrow", ""), sec["title"], sec.get("lead"),
                            content, alt=sec.get("alt", i % 2 == 1),
-                           cta=sec.get("cta")))
+                           cta=sec.get("cta"), class_name=sec.get("class_name", "")))
     return "".join(out)

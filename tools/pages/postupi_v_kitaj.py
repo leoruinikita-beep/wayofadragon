@@ -22,6 +22,7 @@ DESC = ("Поступление в вузы и колледжи Китая, по
 KEYWORDS = ("поступление в вузы Китая, учёба в Китае, китайские университеты, "
             "стипендии в Китае, обучение в Гуанчжоу, МГУ-ППИ Шэньчжэнь")
 NAME = "Помощь в поступлении в китайские ВУЗы"
+BODY_CLASS = "page-admission"
 
 # Университеты. Поля: (название, китайское имя, перевод, город, описание)
 UNIVERSITIES = [
@@ -111,6 +112,7 @@ UNIVERSITIES = [
 SECTIONS = [
     {"kind": "facts4", "eyebrow": "Коротко",
      "title": "Весь путь до китайского кампуса ведём за вас",
+     "class_name": "section--overview",
      "lead": "Диплом китайского вуза — это язык, востребованная профессия "
              "и международная карьера. Но дорога к нему устроена так, что "
              "самостоятельно по ней идти тяжело: сроки, требования, переписка "
@@ -122,17 +124,44 @@ SECTIONS = [
      "alt": False,
      "cta": actions("Поступление в китайский вуз — заявка")},
 
-    {"kind": "numbered", "eyebrow": "Зачем нужна поддержка",
-     "title": "Что обычно мешает поступить <span class=\"text-gold\">самому</span>",
-     "lead": "Каждый из этих пунктов решаем мы, а не вы.",
-     "items": ["Выбрать вуз и подходящую программу из сотен вариантов",
-               "Разобраться в требованиях и не пропустить сроки подачи",
-               "Вести переписку с приёмной комиссией по-китайски",
-               "Понять порядок получения приглашения и уложиться в визовые сроки",
-               "Найти жильё, заселиться и освоиться после приезда"]},
+    {"kind": "raw", "html": '''
+<section class="section steps-section">
+  <div class="wrap">
+    <section class="steps-block reveal" aria-labelledby="steps-title">
+      <header class="steps-block__intro">
+        <h2 class="steps-block__title" id="steps-title">Что обычно мешает поступить самому</h2>
+        <p class="steps-block__description">Каждый из этих пунктов решаем мы, а не вы.</p>
+      </header>
+      <ol class="steps-block__list">
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">01</span>
+          <p class="steps-block__text">Выбрать вуз и подходящую программу из сотен вариантов</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">02</span>
+          <p class="steps-block__text">Разобраться в требованиях и не пропустить сроки подачи</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">03</span>
+          <p class="steps-block__text">Вести переписку с приёмной комиссией по-китайски</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">04</span>
+          <p class="steps-block__text">Понять порядок получения приглашения и уложиться в визовые сроки</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">05</span>
+          <p class="steps-block__text">Найти жильё, заселиться и освоиться после приезда</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+</section>
+'''},
 
     {"kind": "cards", "eyebrow": "Кому подходит",
      "title": "Для кого эта услуга",
+     "class_name": "section--audience",
      "lead": "Помогаем пройти дорогу спокойно и по порядку, без ошибок, которые "
              "стоят года.",
      "items": [
@@ -150,6 +179,7 @@ SECTIONS = [
 
     {"kind": "numbered-compact", "eyebrow": "Специальности",
      "title": "Чему можно учиться",
+     "class_name": "section--study",
      "lead": "Набор зависит от университета. Помимо бакалавриата есть языковые "
              "и подготовительные программы.",
      "items": ["Китайский язык", "Педагогика и образование", "Международный бизнес",
@@ -160,6 +190,7 @@ SECTIONS = [
 
     {"kind": "numbered-compact", "eyebrow": "Наш выбор",
      "title": "Почему в базе именно эти университеты",
+     "class_name": "section--selection",
      "lead": "Это не случайный перечень. В базу попали вузы, которые подходят "
              "иностранному студенту по существенным признакам.",
      "items": ["Сильная академическая школа",
@@ -185,6 +216,7 @@ SECTIONS = [
 
     {"kind": "numbered-compact", "eyebrow": "Под ключ",
      "title": "Что входит в сопровождение",
+     "class_name": "section--included",
      "lead": "Ведём от первого разговора до первых дней учёбы.",
      "items": ["Первичная консультация и разбор целей",
                "Подбор университета и программы",
@@ -204,6 +236,7 @@ SECTIONS = [
 
     {"kind": "steps", "eyebrow": "Пошагово",
      "title": "Как проходит поступление",
+     "class_name": "section--process",
      "lead": "Понятный маршрут: от первого разговора до заселения в кампусе.",
      "items": [
          ("Консультация", "Разбираем цели, уровень образования, знание языка "
@@ -224,6 +257,7 @@ SECTIONS = [
 
     {"kind": "html", "eyebrow": "Наша база",
      "title": "Университеты, с которыми мы работаем",
+     "class_name": "section--universities",
      "lead": "Сопровождаем поступление только в проверенные вузы. По каждому — "
              "подбор программы и ведение заявки под ключ.",
      "items": '    <div class="unis reveal">\n%s\n    </div>' % "\n".join(
@@ -239,6 +273,7 @@ SECTIONS = [
 
     {"kind": "html", "eyebrow": "Стоимость",
      "title": "Сопровождение под вашу задачу",
+     "class_name": "section--pricing",
      "lead": "Объём услуг собираем индивидуально — под цели, выбранный вуз "
              "и уровень подготовки абитуриента.",
      "items": '''    <div class="split reveal">
@@ -274,7 +309,7 @@ def page():
             + compose(SECTIONS)
             + telegram(alt_section=True,
                        channel="https://t.me/+TK1VE0hXRG1lZjY6",
-                       heading="Вузы, колледжи и языковые курсы Китая — в одном канале.",
+                       heading="Вузы, колледжи и языковые курсы Китая —<br>в одном канале",
                        lead=[
                            "В Telegram-канале рассказываем, как поступить в университеты "
                            "и колледжи Гуанчжоу, Шэньчжэня и Шанхая или подобрать "
@@ -285,7 +320,7 @@ def page():
                            "А ещё напоминаем о сроках подачи заявок на ближайший набор."
                        ],
                        items=[],
-                       compact=True,
+                       compact=True, show_icon=True,
                        qr_src="/assets/img/postupi-v-kitaj/telegram-qr.png",
                        qr_alt="QR-код со ссылкой на Telegram-канал о вузах, колледжах "
                               "и языковых курсах Китая")

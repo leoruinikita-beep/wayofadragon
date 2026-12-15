@@ -67,7 +67,7 @@ def actions(lead_title):
             'data-title="%s">Оставить заявку</button>\n%s\n      </div>' % (lead_title, messengers()))
 
 
-def head(title, desc, slug, keywords="", image="", image_alt="", modified=""):
+def head(title, desc, slug, keywords="", image="", image_alt="", modified="", body_class=""):
     kw = '\n<meta name="keywords" content="%s">' % attr(keywords) if keywords else ""
     og_type = "website"
     og_image = "https://wayofadragon.com/icon-512.png"
@@ -112,7 +112,7 @@ def head(title, desc, slug, keywords="", image="", image_alt="", modified=""):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body>
+<body%(body_class)s>
 
 <a class="sr-only" href="#main">Перейти к содержанию</a>
 
@@ -166,6 +166,7 @@ def head(title, desc, slug, keywords="", image="", image_alt="", modified=""):
 <main id="main">
 """ % {"title": attr(title), "desc": attr(desc), "slug": attr(slug), "kw": kw,
           "og_type": og_type, "og_image": attr(og_image),
+          "body_class": (' class="' + attr(body_class) + '"') if body_class else "",
           "article_meta": article_meta, "twitter_image": twitter_image}
 
 
@@ -253,7 +254,7 @@ def intro(photo, alt):
 
 def telegram(alt_section=True, channel=None, heading=None, lead=None,
              items=None, button="Подписаться!", qr=True, qr_alt=None,
-             qr_src="/assets/img/tg-qr.png", compact=False):
+             qr_src="/assets/img/tg-qr.png", compact=False, show_icon=False):
     """Блок подписки на Telegram.
 
     По умолчанию — общий канал «Пути дракона». У отдельных услуг бывает свой
@@ -266,6 +267,12 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
     lead = lead or "Подпишитесь на наш Telegram-канал:"
     lead_items = lead if isinstance(lead, (list, tuple)) else [lead]
     lead_html = "\n".join('        <p class="lead">%s</p>' % item for item in lead_items)
+    heading_html = "<h2>%s</h2>" % heading
+    if show_icon:
+        heading_html = '''<div class="tg__title">
+          <span class="tg__brand" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+          <h2>%s</h2>
+        </div>''' % heading
     if items is None:
         items = ["свежие новости,", "советы,", "визовые обновления,",
                  "обзоры выставок,", "практические кейсы и инсайды из первых рук"]
@@ -286,7 +293,7 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
   <div class="wrap">
     <div class="tg reveal%(compact)s">
       <div>
-        <h2>%(heading)s</h2>
+        %(heading)s
 %(lead)s
 %(items)s
       </div>
@@ -296,7 +303,7 @@ def telegram(alt_section=True, channel=None, heading=None, lead=None,
     </div>
   </div>
 </section>
-""" % {"alt": " section--alt" if alt_section else "", "heading": heading, "lead": lead_html,
+""" % {"alt": " section--alt" if alt_section else "", "heading": heading_html, "lead": lead_html,
        "compact": " tg--compact" if compact else "",
        "items": list_html, "qr": qr_html, "channel": channel, "button": button}
 

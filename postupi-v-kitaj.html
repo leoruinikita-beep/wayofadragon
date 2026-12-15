@@ -24,7 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/styles.css">
 </head>
-<body>
+<body class="page-admission">
 
 <a class="sr-only" href="#main">Перейти к содержанию</a>
 
@@ -102,7 +102,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--overview">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Коротко</span>
@@ -137,24 +137,40 @@
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section steps-section">
   <div class="wrap">
-    <div class="section__head reveal">
-      <span class="eyebrow">Зачем нужна поддержка</span>
-      <h2 class="h-section">Что обычно мешает поступить <span class="text-gold">самому</span></h2>
-      <p class="lead">Каждый из этих пунктов решаем мы, а не вы.</p>
-    </div>
-    <ol class="checks checks--premium reveal">
-        <li><span class="checks__num" aria-hidden="true">01</span><span>Выбрать вуз и подходящую программу из сотен вариантов</span></li>
-        <li><span class="checks__num" aria-hidden="true">02</span><span>Разобраться в требованиях и не пропустить сроки подачи</span></li>
-        <li><span class="checks__num" aria-hidden="true">03</span><span>Вести переписку с приёмной комиссией по-китайски</span></li>
-        <li><span class="checks__num" aria-hidden="true">04</span><span>Понять порядок получения приглашения и уложиться в визовые сроки</span></li>
-        <li><span class="checks__num" aria-hidden="true">05</span><span>Найти жильё, заселиться и освоиться после приезда</span></li>
-    </ol>
+    <section class="steps-block reveal" aria-labelledby="steps-title">
+      <header class="steps-block__intro">
+        <h2 class="steps-block__title" id="steps-title">Что обычно мешает поступить самому</h2>
+        <p class="steps-block__description">Каждый из этих пунктов решаем мы, а не вы.</p>
+      </header>
+      <ol class="steps-block__list">
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">01</span>
+          <p class="steps-block__text">Выбрать вуз и подходящую программу из сотен вариантов</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">02</span>
+          <p class="steps-block__text">Разобраться в требованиях и не пропустить сроки подачи</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">03</span>
+          <p class="steps-block__text">Вести переписку с приёмной комиссией по-китайски</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">04</span>
+          <p class="steps-block__text">Понять порядок получения приглашения и уложиться в визовые сроки</p>
+        </li>
+        <li class="steps-block__step">
+          <span class="steps-block__number" aria-hidden="true">05</span>
+          <p class="steps-block__text">Найти жильё, заселиться и освоиться после приезда</p>
+        </li>
+      </ol>
+    </section>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--audience">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Кому подходит</span>
@@ -203,7 +219,7 @@
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section section--alt section--study">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Специальности</span>
@@ -227,7 +243,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--selection">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Наш выбор</span>
@@ -259,7 +275,7 @@
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section section--alt section--included">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Под ключ</span>
@@ -292,7 +308,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--process">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Пошагово</span>
@@ -351,7 +367,7 @@
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section section--alt section--universities">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Наша база</span>
@@ -483,7 +499,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--pricing">
   <div class="wrap">
     <div class="section__head reveal">
       <span class="eyebrow">Стоимость</span>
@@ -516,7 +532,10 @@
   <div class="wrap">
     <div class="tg reveal tg--compact">
       <div>
-        <h2>Вузы, колледжи и языковые курсы Китая — в одном канале.</h2>
+        <div class="tg__title">
+          <span class="tg__brand" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#2AABEE" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+          <h2>Вузы, колледжи и языковые курсы Китая —<br>в одном канале</h2>
+        </div>
         <p class="lead">В Telegram-канале рассказываем, как поступить в университеты и колледжи Гуанчжоу, Шэньчжэня и Шанхая или подобрать языковые курсы.</p>
         <p class="lead">Объясняем простыми словами: какие программы выбрать, какие документы подготовить, на какие стипендии рассчитывать и как живётся в кампусе.</p>
         <p class="lead">А ещё напоминаем о сроках подачи заявок на ближайший набор.</p>
