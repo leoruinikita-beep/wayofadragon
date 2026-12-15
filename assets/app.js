@@ -339,12 +339,21 @@
         .then(function (data) {
           if (data && data.ok) {
             say(form, 'Заявка принята. Мы свяжемся с вами в рабочее время.', true);
+            form.reset();
+            if (cap) { cap = mountCaptcha(form); }
+            if (document.body.classList.contains('page-admission')) {
+              var successBox = $('.form__msg', form);
+              if (successBox) {
+                successBox.classList.add('form__msg--success');
+                form.insertBefore(successBox, form.firstChild);
+                successBox.setAttribute('tabindex', '-1');
+                successBox.focus();
+              }
+            }
             /* Цель засчитывается только когда приёмник подтвердил приём
                заявки, а не по факту нажатия кнопки. Иначе в отчёт попадут
                неудачные отправки. */
             track(GOALS.lead || 'zayavka', { form: payload.source });
-            form.reset();
-            if (cap) { cap = mountCaptcha(form); }
           } else {
             say(form, 'Не получилось отправить. Напишите нам в Telegram — так быстрее.', false);
           }

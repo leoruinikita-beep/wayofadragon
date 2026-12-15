@@ -2274,6 +2274,10 @@ body.page-admission{
 .page-admission .input:user-invalid,.page-admission .textarea:user-invalid{ border-color:#d9867f; }
 .page-admission .check input{ accent-color:var(--gold); }
 .page-admission .req{ color:var(--gold); }
+.page-admission .form__msg--success{
+  margin:0 0 4px; padding:16px 18px; border:1px solid rgba(83,208,138,.45);
+  background:rgba(83,208,138,.08); color:#6be2a1; font-size:16px; line-height:1.55;
+}
 
 /* Модальные окна, cookie, чат и подвал остаются в той же системе. */
 .page-admission .modal{ background:rgba(5,6,8,.88); }
