@@ -168,11 +168,10 @@
 
   /* Отправка события. Уходит в два места сразу:
      — dataLayer: для Google Tag Manager и GA4;
-     — reachGoal Яндекс.Метрики, если счётчик подключён.
+     — reachGoal Яндекс.Метрики во все подключённые счётчики.
 
-     Пока metrikaId пуст или счётчик ещё не загрузился, функция ym
-     в окне отсутствует — тогда вызов просто пропускается. Ничего
-     не ломается и в консоль не сыплется. */
+     Если ни один счётчик не задан или код Метрики ещё не загрузился,
+     вызов просто пропускается. Ничего не ломается и в консоль не сыплется. */
   function track(name, params) {
     try {
       window.dataLayer = window.dataLayer || [];
@@ -180,9 +179,14 @@
     } catch (e) { /* аналитика не должна ломать сайт */ }
 
     try {
-      var id = CFG && CFG.metrikaId;
-      if (id && typeof window.ym === 'function') {
-        window.ym(id, 'reachGoal', name, params || {});
+      var ids = CFG.metrikaId ? [CFG.metrikaId] : [];
+      if (CFG.metrikaAdditionalIds) {
+        ids = ids.concat(CFG.metrikaAdditionalIds);
+      }
+      if (typeof window.ym === 'function') {
+        ids.forEach(function (id) {
+          window.ym(id, 'reachGoal', name, params || {});
+        });
       }
     } catch (e) { /* то же самое: счётчик не повод ронять страницу */ }
   }
