@@ -1,8 +1,12 @@
 (function (m, e, t, r, i, k, a) {
   'use strict';
 
-  var id = window.SITE_CONFIG && window.SITE_CONFIG.metrikaId;
-  if (!id) { return; }
+  var config = window.SITE_CONFIG || {};
+  var ids = config.metrikaId ? [config.metrikaId] : [];
+  if (config.metrikaAdditionalIds) {
+    ids = ids.concat(config.metrikaAdditionalIds);
+  }
+  if (!ids.length) { return; }
 
   m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
   m[i].l = 1 * new Date();
@@ -15,12 +19,14 @@
   k.src = r;
   a.parentNode.insertBefore(k, a);
 
-  m[i](id, 'init', {
-    webvisor: true,
-    clickmap: true,
-    referrer: document.referrer,
-    url: location.href,
-    accurateTrackBounce: true,
-    trackLinks: true
-  });
+  for (var n = 0; n < ids.length; n++) {
+    m[i](ids[n], 'init', {
+      webvisor: true,
+      clickmap: true,
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true
+    });
+  }
 }(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym'));

@@ -27,7 +27,7 @@
 #       img-src      ... https:
 #       frame-src    https://td.doubleclick.net
 #
-# 3) Яндекс.Метрика 94556308 уже подключена через /assets/metrika.js.
+# 3) Яндекс.Метрика 94556308 и 93124591 подключена через /assets/metrika.js.
 #    В CSP разрешены загрузка tag.js, отправка данных, noscript-пиксель и
 #    blob-frames для Вебвизора; frame-ancestors содержит домены Метрики.
 #

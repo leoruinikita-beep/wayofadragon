@@ -170,6 +170,7 @@ def foot(page_name, jsonld=""):
 <script src="/assets/app.js" defer></script>
 <script src="/assets/chat.js" defer></script>
 <noscript><div><img src="https://mc.yandex.ru/watch/94556308" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/93124591" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </body>
 </html>
 """ % {"page": attr(page_name), "wa": WA, "tg": TG, "mx": MAX, "tgch": TG_CHANNEL, "ld": ld}
