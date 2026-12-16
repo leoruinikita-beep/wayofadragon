@@ -6,7 +6,7 @@
 (даты потоков, цифры выставки, названия отраслей и брендов, отель, итоги года)
 перенесены без изменений — это факты, а не стиль.
 """
-from shell import actions, hero, telegram, form
+from shell import actions, hero, telegram, form, organizer
 
 SLUG = "tur-na-kantonskuyu-vystavku"
 TITLE = "Тур на Кантонскую выставку 2027 в Гуанчжоу — три потока"
@@ -352,6 +352,8 @@ def body():
   </div>
 </section>
 
+%(organizer)s
+
 <section class="section">
   <div class="wrap">
     <div class="section__head reveal">
@@ -403,7 +405,7 @@ def body():
 </section>
 """ % {"fair": fair, "waves": waves, "whytour": cards(WHY_TOUR), "whychina": checks(WHY_CHINA),
        "industries": industries, "whom": whom, "program": program, "included": included,
-       "after": checks(AFTER), "results": results,
+       "after": checks(AFTER), "results": results, "organizer": organizer(),
        "cta1": actions("Тур на Кантонскую выставку"),
        "cta2": actions("Получить подробную программу тура по дням"),
        "cta3": actions("Узнать стоимость тура на Кантонскую выставку")}

@@ -252,6 +252,51 @@ def intro(photo, alt):
 """ % (photo, alt)
 
 
+def organizer(alt_section=False):
+    """Организатор туров Олег Баранов: контакты, ресурсы и опыт."""
+    section_class = "section section--alt" if alt_section else "section"
+    return """
+<section class="%s organizer" id="organizer">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <span class="eyebrow">Кто организует поездку</span>
+      <h2 class="h-section">Организатор тура</h2>
+    </div>
+    <div class="split split--portrait reveal">
+      <figure class="shot shot--portrait">
+        <img src="/assets/img/oleg-baranov-organizer.jpg" width="755" height="853" loading="lazy" decoding="async"
+             alt="Олег Баранов, организатор обучающих бизнес-туров в Китай">
+      </figure>
+      <div class="organizer__profile">
+        <h3 class="organizer__name">Олег Баранов</h3>
+        <p class="organizer__role">Эксперт по работе с Китаем «в белую»</p>
+        <ul class="organizer__links">
+          <li><span>E-mail</span><a href="mailto:info@olegbaranov.com">info@olegbaranov.com</a></li>
+          <li><span>Сайт</span><a href="/">wayofadragon.com</a></li>
+          <li><span>YouTube</span><a href="https://www.youtube.com/@Olegchina" target="_blank" rel="noopener">Олег Баранов | Бизнес с Китаем</a></li>
+          <li><span>Telegram</span><a href="https://t.me/oleg_o_china" target="_blank" rel="noopener">Олег Баранов | Всё о белом бизнесе с Китаем</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/olegochina_?igsh=N3hteTd3ZmJhOTV0" target="_blank" rel="noopener">Олег Баранов | Бизнес с Китаем</a></li>
+          <li><span>VK</span><a href="https://vk.ru/biz.olegbaranov" target="_blank" rel="noopener">Олег Баранов | Бизнес с Китаем</a></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="checks organizer__facts reveal">
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Более 15 лет работы с китайскими производителями, партнёрами и выставками</span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Основатель международной логистической компании <a class="text-gold" href="https://chinahelp.biz/" target="_blank" rel="noopener">«Китайские Технологии»</a></span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Автор книг: «Миллион на Китае без вложений», «О чем не говорят на мастер-классах»</span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Колумнист и эксперт издательств Promdelevelop и «Промышленные страницы Сибири»</span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Многократный организатор обучающих бизнес-туров в Китай и Бахрейн для предпринимателей и начинающих бизнесменов</span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Основатель производственной компании ООО «Экран»</span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Основатель сервиса бизнес-туризма в Китае <a class="text-gold" href="/">«Путь Дракона»</a></span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Многократный участник радио- и телепередач, меценат, является спонсором детских домов и приютов</span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Бизнес-тренер в «Эволиум» и «Импактум»</span></li>
+      <li><span class="mark mark--yes" aria-hidden="true">✅</span><span>Многократный автор публикаций в бизнес-изданиях на тему бизнеса с Китаем (Psychologies, E-xecutive, Бизнес.Ру, Генеральный директор, Стройиздат, Промышленные страницы Сибири)</span></li>
+    </ul>
+  </div>
+</section>
+""" % section_class
+
+
 def telegram(alt_section=True, channel=None, heading=None, lead=None,
              items=None, button="Подписаться!", qr=True, qr_alt=None,
              qr_src="/assets/img/tg-qr.png", compact=False, show_icon=False):

@@ -8,7 +8,7 @@
 Программа по дням перенесена дословно — так же, как на странице Кантонской
 выставки: это описание самого продукта.
 """
-from shell import actions, hero, telegram, form
+from shell import actions, hero, telegram, form, organizer
 
 SLUG = "mezhdunarodnyy-obuchayushchiy-tur-v-kitay"
 TITLE = "Международный обучающий бизнес-тур в Китай — импорт «в белую»"
@@ -250,6 +250,8 @@ def body():
   </div>
 </section>
 
+%(organizer)s
+
 <section class="section section--alt">
   <div class="wrap">
     <div class="section__head reveal">
@@ -323,7 +325,7 @@ def body():
   </div>
 </section>
 """ % {"gain": gain, "china": china, "where": where, "whom": whom, "program": program,
-       "included": included, "results": results,
+       "included": included, "results": results, "organizer": organizer(alt_section=True),
        "cta1": actions("Международный обучающий бизнес-тур в Китай"),
        "cta2": actions("Получить подробную программу тура по дням"),
        "cta3": actions("Узнать стоимость обучающего тура в Китай")}
