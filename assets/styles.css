@@ -2271,6 +2271,10 @@ body.page-admission{
 .page-admission .section--pricing .prose p{
   margin:0; color:var(--text-dim); font-size:1rem; line-height:1.75;
 }
+.page-admission .section--pricing .cards{ margin-bottom:clamp(2.5rem,5vw,4rem); }
+.page-admission .section--pricing .card__cta{
+  align-self:flex-start; margin-top:auto; padding:10px 16px;
+}
 
 /* Telegram */
 .page-admission .tg{
