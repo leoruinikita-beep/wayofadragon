@@ -2082,7 +2082,7 @@ body.page-admission{
 .page-admission .hero--shot .hero__title--inner{ text-shadow:none; }
 .page-admission .hero__title--inner{
   max-width:15ch; margin-bottom:1.8rem; color:var(--text);
-  font-size:clamp(2.65rem,5vw,4.5rem); font-weight:500; line-height:1.04; letter-spacing:-.052em;
+  font-size:clamp(2.4rem,4.1vw,3.75rem); font-weight:500; line-height:1.04; letter-spacing:-.052em;
   text-wrap:balance;
 }
 .page-admission .hero--shot .hero__meta{ gap:.65rem 0; margin:0 0 2rem; }
@@ -2184,6 +2184,31 @@ body.page-admission{
   filter:saturate(.72) brightness(.86); transition:filter .3s;
 }
 .page-admission .section--selection .shot:hover img{ filter:saturate(.95) brightness(1); }
+
+/* География — четыре региона с фотографиями в сетке 2×2. */
+.page-admission .city-grid{ display:grid; gap:2.5rem 1.5rem; }
+.page-admission .city-card .shot img{
+  width:100%; border:0; border-radius:0; aspect-ratio:16/9; object-fit:cover;
+  filter:saturate(.78) brightness(.9); transition:filter .3s;
+}
+.page-admission .city-card:hover .shot img{ filter:saturate(.95) brightness(1); }
+.page-admission .city-card__head{
+  display:flex; align-items:baseline; gap:1rem; margin-top:1.1rem;
+}
+.page-admission .city-card__num{
+  color:var(--gold); font-family:"Antic Didone",Georgia,serif;
+  font-size:1.75rem; line-height:1; letter-spacing:-.03em;
+}
+.page-admission .city-card__head h3{ font-size:1.25rem; font-weight:500; line-height:1.35; }
+.page-admission .city-card > p{
+  margin:.45rem 0 0; color:var(--text-dim); font-size:.9375rem; line-height:1.65;
+}
+@media (min-width:640px){
+  .page-admission .city-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce){
+  .page-admission .city-card .shot img{ transition:none; }
+}
 
 /* Маршрут поступления — вертикальная последовательность, а не сетка карточек. */
 .page-admission .section--process .steps{
@@ -2369,7 +2394,7 @@ body.page-admission{
   .page-admission .hero--shot .hero__shade{
     background:linear-gradient(180deg,rgba(10,11,13,.72),rgba(10,11,13,.83) 60%,rgba(10,11,13,.98) 100%);
   }
-  .page-admission .hero__title--inner{ font-size:clamp(2.45rem,11vw,3.4rem); line-height:1.06; }
+  .page-admission .hero__title--inner{ font-size:clamp(2.25rem,10vw,3rem); line-height:1.06; }
   .page-admission .hero--shot .hero__meta{ gap:.7rem 0; }
   .page-admission .hero--shot .hero__meta span{ padding-inline:.65rem; font-size:.6rem; letter-spacing:.07em; }
   .page-admission .hero__actions{ align-items:stretch; }

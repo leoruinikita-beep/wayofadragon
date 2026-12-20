@@ -130,7 +130,7 @@ SECTIONS = [
      "items": [("18+ лет", "и 5000+ клиентов по всему миру"),
                ("50+ вузов", "в проверенной базе"),
                ("20+ городов", "по всему Китаю"),
-               ("По грантам", "поступление под ключ")],
+               ("Полный цикл", "поступление под ключ")],
      "alt": False,
      "cta": actions("Обсудить поступление в Китай")},
 
@@ -225,15 +225,41 @@ SECTIONS = [
            alt="Озеро и учебные корпуса на территории китайского университета"></figure>
     </div>'''},
 
-    {"kind": "numbered-compact", "eyebrow": "География",
+    {"kind": "html", "eyebrow": "География",
      "title": "Города для поступления и обучения в Китае",
      "class_name": "section--study",
      "lead": "География базы постоянно расширяется. Учитываем климат, стоимость "
              "жизни, вузы и возможности для языковой практики.",
-     "items": ["Юг: Гуанчжоу, Шэньчжэнь, Сямэнь, Фучжоу",
-               "Восток: Шанхай, Ханчжоу, Нанкин, Сучжоу, Уси, Нинбо",
-               "Север: Пекин, Тяньцзинь, Циндао, Далянь, Шэньян",
-               "Центр и запад: Ухань, Чанша, Чжэнчжоу, Чунцин, Чэнду, Сиань, Куньмин"]},
+     "items": '''    <div class="city-grid reveal">
+      <article class="city-card">
+        <figure class="shot"><img src="/assets/img/postupi-v-kitaj/city-guangzhou.jpg"
+             width="1200" height="675" loading="lazy" decoding="async"
+             alt="Панорама Гуанчжоу и башня Кантон"></figure>
+        <div class="city-card__head"><span class="city-card__num">01</span><h3>Юг</h3></div>
+        <p>Гуанчжоу, Шэньчжэнь, Сямэнь, Фучжоу</p>
+      </article>
+      <article class="city-card">
+        <figure class="shot"><img src="/assets/img/postupi-v-kitaj/city-shanghai.jpg"
+             width="1200" height="675" loading="lazy" decoding="async"
+             alt="Небоскрёбы и набережная Шанхая"></figure>
+        <div class="city-card__head"><span class="city-card__num">02</span><h3>Восток</h3></div>
+        <p>Шанхай, Ханчжоу, Нанкин, Сучжоу, Уси, Нинбо</p>
+      </article>
+      <article class="city-card">
+        <figure class="shot"><img src="/assets/img/postupi-v-kitaj/city-beijing.jpg"
+             width="1200" height="675" loading="lazy" decoding="async"
+             alt="Деловой центр Пекина"></figure>
+        <div class="city-card__head"><span class="city-card__num">03</span><h3>Север</h3></div>
+        <p>Пекин, Тяньцзинь, Циндао, Далянь, Шэньян</p>
+      </article>
+      <article class="city-card">
+        <figure class="shot"><img src="/assets/img/postupi-v-kitaj/city-wuhan.jpg"
+             width="1200" height="675" loading="lazy" decoding="async"
+             alt="Башня Жёлтого журавля в Ухане"></figure>
+        <div class="city-card__head"><span class="city-card__num">04</span><h3>Центр и запад</h3></div>
+        <p>Ухань, Чанша, Чжэнчжоу, Чунцин, Чэнду, Сиань, Куньмин</p>
+      </article>
+    </div>'''},
 
     {"kind": "cards4", "eyebrow": "Язык и сроки",
      "title": "Язык обучения и сроки поступления в Китай",
