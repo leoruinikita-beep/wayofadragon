@@ -35,7 +35,7 @@ PAGES = ["prorabotka_marshruta", "visa", "apec", "yuridicheskie_uslugi_v_kitae",
          "trademark_registration_china",
          "online_consultation_china",
          "staty_poezdka", "staty_korporativ",
-         "staty_perevodchik", "staty_vystavki",
+         "staty_perevodchik", "staty_vystavki", "staty_dokumenty",
          "staty_index"]
 
 SERVICE_LD = """{
