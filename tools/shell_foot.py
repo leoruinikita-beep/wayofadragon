@@ -147,6 +147,16 @@ def foot(page_name, jsonld=""):
         </div>
       </div>
       <div class="field">
+        <label for="l-channel">Удобный способ связи <span class="req">*</span></label>
+        <select class="select input" id="l-channel" name="channel" required>
+          <option value="" selected disabled>Выберите способ связи</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Telegram">Telegram</option>
+          <option value="MAX">MAX</option>
+          <option value="Phone">Позвонить</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="l-comment">Сообщение</label>
         <textarea class="textarea" id="l-comment" name="comment" maxlength="2000"></textarea>
       </div>

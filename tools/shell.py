@@ -399,12 +399,13 @@ def form(slug, source_name, heading, lead, alt_section=False):
           </div>
 
           <div class="field">
-            <label for="f-channel">Удобный способ связи</label>
-            <select class="select input" id="f-channel" name="channel">
+            <label for="f-channel">Удобный способ связи <span class="req">*</span></label>
+            <select class="select input" id="f-channel" name="channel" required>
+              <option value="" selected disabled>Выберите способ связи</option>
               <option value="WhatsApp">WhatsApp</option>
               <option value="Telegram">Telegram</option>
-              <option value="Phone">Звонок</option>
-              <option value="Other">Другое</option>
+              <option value="MAX">MAX</option>
+              <option value="Phone">Позвонить</option>
             </select>
           </div>
 

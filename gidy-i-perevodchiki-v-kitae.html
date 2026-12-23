@@ -357,12 +357,13 @@
           </div>
 
           <div class="field">
-            <label for="g-channel">Удобный способ связи</label>
-            <select class="select input" id="g-channel" name="channel">
+            <label for="g-channel">Удобный способ связи <span class="req">*</span></label>
+            <select class="select input" id="g-channel" name="channel" required>
+              <option value="" selected disabled>Выберите способ связи</option>
               <option value="WhatsApp">WhatsApp</option>
               <option value="Telegram">Telegram</option>
-              <option value="Phone">Звонок</option>
-              <option value="Other">Другое</option>
+              <option value="MAX">MAX</option>
+              <option value="Phone">Позвонить</option>
             </select>
           </div>
 
@@ -532,6 +533,16 @@
           <input class="input" id="l-code" name="country_code" type="text" required pattern="\+[0-9]{1,4}" value="+7" aria-label="Код страны">
           <input class="input" id="l-phone" name="phone" type="tel" required minlength="5" maxlength="25" autocomplete="tel" pattern="[0-9 \(\)\-]{5,25}" title="Только цифры, пробелы, скобки и тире">
         </div>
+      </div>
+      <div class="field">
+        <label for="l-channel">Удобный способ связи <span class="req">*</span></label>
+        <select class="select input" id="l-channel" name="channel" required>
+          <option value="" selected disabled>Выберите способ связи</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Telegram">Telegram</option>
+          <option value="MAX">MAX</option>
+          <option value="Phone">Позвонить</option>
+        </select>
       </div>
       <div class="field">
         <label for="l-comment">Сообщение</label>
