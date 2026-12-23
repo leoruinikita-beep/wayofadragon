@@ -36,7 +36,7 @@ PAGES = ["prorabotka_marshruta", "visa", "apec", "yuridicheskie_uslugi_v_kitae",
          "online_consultation_china",
          "staty_poezdka", "staty_korporativ",
          "staty_perevodchik", "staty_vystavki", "staty_dokumenty",
-         "staty_index"]
+         "staty_bez_yazyka", "staty_index"]
 
 SERVICE_LD = """{
   "@context": "https://schema.org",
