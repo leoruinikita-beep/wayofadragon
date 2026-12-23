@@ -113,8 +113,8 @@ function validate_lead(array $input): array
         preg_match('/[\d<>\{\}\[\]@]/u', $data['name'])) {
         validation_error('name', 'Имя: 2–60 символов, без цифр и специальных символов');
     }
-    if (!in_array($data['channel'], ['WhatsApp', 'Telegram', 'Phone', 'Other'], true)) {
-        validation_error('channel', 'Канал: WhatsApp, Telegram, Phone или Other');
+    if (!in_array($data['channel'], ['WhatsApp', 'Telegram', 'MAX', 'Phone', 'Other'], true)) {
+        validation_error('channel', 'Канал: WhatsApp, Telegram, MAX, Phone или Other');
     }
     if (!preg_match('/^\+\d{1,4}$/', $data['country_code'])) {
         validation_error('country_code', 'Код страны: от +1 до +9999');
@@ -162,11 +162,12 @@ function validate_lead(array $input): array
 
 function lead_comments(array $data, string $phone, string $ip): string
 {
+    $channel = $data['channel'] === 'Phone' ? 'Позвонить' : $data['channel'];
     $lines = [
-        'Заявка с сайта ' . ($_SERVER['HTTP_HOST'] ?? 'wayofadragon.com'),
+        'Заявка с сайта wayofadragon.com',
         '',
         'Имя: ' . $data['name'],
-        'Канал: ' . $data['channel'],
+        'Канал: ' . $channel,
         'Телефон: ' . $phone,
     ];
     if ($data['channel_other'] !== '') {

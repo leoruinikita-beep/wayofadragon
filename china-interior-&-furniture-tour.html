@@ -746,6 +746,16 @@
           <input class="input" id="p-phone" name="phone" type="tel" required minlength="5" maxlength="25" autocomplete="tel" pattern="[0-9 \(\)\-]{5,25}" title="Только цифры, пробелы, скобки и тире">
         </div>
       </div>
+      <div class="field">
+        <label for="p-channel">Куда прислать прайс-лист <span class="req">*</span></label>
+        <select class="select input" id="p-channel" name="channel" required>
+          <option value="" selected disabled>Выберите способ связи</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Telegram">Telegram</option>
+          <option value="MAX">MAX</option>
+          <option value="Phone">Позвонить</option>
+        </select>
+      </div>
       <div class="field" data-captcha></div>
       <div class="hp" aria-hidden="true">
         <label for="p-website">Не заполняйте это поле</label>
@@ -756,7 +766,7 @@
         <span>Даю согласие на обработку персональных данных и принимаю
           <a href="/privacy-policy">политику конфиденциальности</a></span>
       </label>
-      <button class="btn btn--primary btn--block" type="submit">Скачать!</button>
+      <button class="btn btn--primary btn--block" type="submit">Получить прайс-лист</button>
       <p class="form__msg" role="status" aria-live="polite"></p>
     </form>
   </div>

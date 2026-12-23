@@ -276,9 +276,12 @@
   $$('form[data-lead]').forEach(function (form) {
     var cap = mountCaptcha(form);
     var btn = $('button[type="submit"]', form);
+    var sending = false;
+    var submitted = false;
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (sending || submitted) { return; }
 
       /* 1. Honeypot. Поле видит только бот. Делаем вид, что всё хорошо. */
       var hp = form.elements.website;
@@ -331,6 +334,7 @@
         return;
       }
 
+      sending = true;
       if (btn) { btn.disabled = true; }
       say(form, 'Отправляем…', true);
 
@@ -342,9 +346,13 @@
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (data) {
           if (data && data.ok) {
-            say(form, 'Заявка принята. Мы свяжемся с вами в рабочее время.', true);
+            submitted = true;
+            say(form, payload.source === 'price_list'
+              ? 'Спасибо! Менеджер пришлёт прайс-лист в рабочее время туда, куда вы выбрали.'
+              : 'Заявка принята. Мы свяжемся с вами в рабочее время.', true);
             form.reset();
             if (cap) { cap = mountCaptcha(form); }
+            if (btn) { btn.hidden = true; }
             if (document.body.classList.contains('page-admission')) {
               var successBox = $('.form__msg', form);
               if (successBox) {
@@ -365,7 +373,10 @@
         .catch(function () {
           say(form, 'Сеть не отвечает. Напишите нам в Telegram — так быстрее.', false);
         })
-        .then(function () { if (btn) { btn.disabled = false; } });
+        .then(function () {
+          sending = false;
+          if (btn && !submitted) { btn.disabled = false; }
+        });
     });
   });
 

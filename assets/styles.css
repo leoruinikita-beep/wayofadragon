@@ -728,6 +728,7 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
 /* ---------- формы ---------- */
 
 .form{ display:grid; gap:16px; }
+.form button[type="submit"][hidden]{ display:none; }
 .field{ display:grid; gap:7px; }
 .field > label{ font-size:13.5px; font-weight:600; color:var(--text-dim); }
 .req{ color:var(--accent-soft); }
