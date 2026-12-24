@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08090d"/>
+      <stop offset="0.62" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1d2d3a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9c46a"/>
+      <stop offset="1" stop-color="#e07a4f"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#e9c46a" stroke-opacity="0.055"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="1030" cy="110" r="190" fill="#e9c46a" opacity="0.12" filter="url(#glow)"/>
+  <circle cx="170" cy="560" r="160" fill="#e07a4f" opacity="0.1" filter="url(#glow)"/>
+
+  <g font-family="Arial, sans-serif">
+    <text x="64" y="78" fill="#e9c46a" font-size="19" letter-spacing="3">ПОСТУПЛЕНИЕ И ОБУЧЕНИЕ НА ВРАЧА</text>
+    <text x="64" y="142" fill="#f5f7fb" font-size="44" font-weight="700">Медицинские</text>
+    <text x="64" y="194" fill="#f5f7fb" font-size="44" font-weight="700">университеты Китая</text>
+    <rect x="64" y="222" width="88" height="4" rx="2" fill="url(#gold)"/>
+    <text x="64" y="264" fill="#aab4c4" font-size="23">Программы, требования, стоимость</text>
+    <text x="64" y="298" fill="#aab4c4" font-size="23">и признание диплома</text>
+  </g>
+
+  <g transform="translate(742 120)">
+    <rect x="18" y="174" width="360" height="226" rx="12" fill="#141c28" stroke="#e9c46a" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M0 174L198 58l198 116" fill="#1d2a3a" stroke="#e9c46a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M48 158L198 76l150 82" fill="none" stroke="#e9c46a" stroke-opacity="0.5" stroke-width="2"/>
+    <rect x="168" y="256" width="60" height="144" rx="4" fill="#e9c46a" opacity="0.22"/>
+    <g fill="#e9c46a" opacity="0.72">
+      <rect x="52" y="210" width="32" height="42" rx="3"/>
+      <rect x="104" y="210" width="32" height="42" rx="3"/>
+      <rect x="260" y="210" width="32" height="42" rx="3"/>
+      <rect x="312" y="210" width="32" height="42" rx="3"/>
+      <rect x="52" y="278" width="32" height="42" rx="3"/>
+      <rect x="104" y="278" width="32" height="42" rx="3"/>
+      <rect x="260" y="278" width="32" height="42" rx="3"/>
+      <rect x="312" y="278" width="32" height="42" rx="3"/>
+    </g>
+    <path d="M0 400H396" stroke="#e9c46a" stroke-width="3"/>
+    <path d="M28 420H368" stroke="#e9c46a" stroke-opacity="0.35" stroke-width="2"/>
+    <g transform="translate(268 6)">
+      <circle cx="66" cy="66" r="58" fill="#e9c46a" opacity="0.13"/>
+      <path d="M50 26h32v24h24v32H82v24H50V82H26V50h24z" fill="url(#gold)"/>
+    </g>
+  </g>
+
+  <g transform="translate(64 378)">
+    <path d="M0 28C56 4 116 4 172 28v148c-56-24-116-24-172 0z" fill="#121a26" stroke="#e9c46a" stroke-width="2"/>
+    <path d="M172 28c56-24 116-24 172 0v148c-56-24-116-24-172 0z" fill="#121a26" stroke="#e9c46a" stroke-width="2"/>
+    <path d="M172 28v148" stroke="#e9c46a" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M34 60h98M34 84h98M34 108h74M206 60h98M206 84h98M206 108h74" stroke="#aab4c4" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="64" y="596" fill="#738196" font-size="16" letter-spacing="2">ПУТЬ ДРАКОНА · ОБРАЗОВАНИЕ В КИТАЕ</text>
+  </g>
+</svg>
