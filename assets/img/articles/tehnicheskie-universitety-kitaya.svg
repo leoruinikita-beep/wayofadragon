@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08090d"/>
+      <stop offset="0.58" stop-color="#0e1824"/>
+      <stop offset="1" stop-color="#173144"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9c46a"/>
+      <stop offset="1" stop-color="#e07a4f"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#e9c46a" stroke-opacity="0.055"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="1030" cy="120" r="190" fill="#e9c46a" opacity="0.1" filter="url(#glow)"/>
+  <circle cx="130" cy="560" r="170" fill="#e07a4f" opacity="0.1" filter="url(#glow)"/>
+
+  <g font-family="Arial, sans-serif">
+    <text x="64" y="78" fill="#e9c46a" font-size="19" letter-spacing="3">ИНЖЕНЕРИЯ · IT · РОБОТОТЕХНИКА</text>
+    <text x="64" y="142" fill="#f5f7fb" font-size="44" font-weight="700">Технические</text>
+    <text x="64" y="194" fill="#f5f7fb" font-size="44" font-weight="700">университеты Китая</text>
+    <rect x="64" y="222" width="88" height="4" rx="2" fill="url(#gold)"/>
+    <text x="64" y="264" fill="#aab4c4" font-size="23">Специальности, требования,</text>
+    <text x="64" y="298" fill="#aab4c4" font-size="23">стоимость и поступление</text>
+  </g>
+
+  <g transform="translate(728 96)">
+    <rect x="0" y="0" width="408" height="356" rx="18" fill="#101c2a" stroke="#e9c46a" stroke-opacity="0.5" stroke-width="2"/>
+    <rect x="112" y="86" width="184" height="184" rx="16" fill="#e9c46a" opacity="0.14"/>
+    <rect x="138" y="112" width="132" height="132" rx="8" fill="#e9c46a" opacity="0.25"/>
+    <g stroke="#e9c46a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M204 86V44M204 270v44M112 178H68M296 178h44M138 112l-32-32M270 112l32-32M138 244l-32 32M270 244l32 32"/>
+      <path d="M68 44h-42v42M340 44h42v42M68 312h-42v-42M340 312h42v-42" opacity="0.55"/>
+    </g>
+    <g fill="#e9c46a">
+      <circle cx="204" cy="44" r="7"/>
+      <circle cx="204" cy="314" r="7"/>
+      <circle cx="68" cy="178" r="7"/>
+      <circle cx="340" cy="178" r="7"/>
+      <circle cx="106" cy="80" r="7"/>
+      <circle cx="302" cy="80" r="7"/>
+      <circle cx="106" cy="276" r="7"/>
+      <circle cx="302" cy="276" r="7"/>
+    </g>
+    <g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 178l24-32 22 18 34-44 32 26"/>
+      <path d="M160 196l30 34 28-20 36 36 30-28" opacity="0.65"/>
+    </g>
+    <g fill="#e9c46a">
+      <circle cx="160" cy="178" r="7"/>
+      <circle cx="184" cy="146" r="7"/>
+      <circle cx="206" cy="164" r="7"/>
+      <circle cx="240" cy="120" r="7"/>
+      <circle cx="272" cy="146" r="7"/>
+    </g>
+    <path d="M44 326h320" stroke="#e9c46a" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(64 390)">
+    <path d="M0 48l54-32 54 32v62l-54 32L0 110z" fill="#121c29" stroke="#e9c46a" stroke-width="2"/>
+    <path d="M54-32v62M0 48l54 32 54-32M54 80v62" fill="none" stroke="#e9c46a" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M0 110l54 32 54-32" fill="none" stroke="#e9c46a" stroke-width="2"/>
+    <path d="M108 48l54-32 54 32v62l-54 32-54-32z" fill="#121c29" stroke="#e07a4f" stroke-width="2"/>
+    <path d="M162-32v62M108 48l54 32 54-32M162 80v62" fill="none" stroke="#e07a4f" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M108 110l54 32 54-32" fill="none" stroke="#e07a4f" stroke-width="2"/>
+    <path d="M216 48l54-32 54 32v62l-54 32-54-32z" fill="#121c29" stroke="#e9c46a" stroke-width="2"/>
+    <path d="M270-32v62M216 48l54 32 54-32M270 80v62" fill="none" stroke="#e9c46a" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M216 110l54 32 54-32" fill="none" stroke="#e9c46a" stroke-width="2"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="64" y="596" fill="#738196" font-size="16" letter-spacing="2">ПУТЬ ДРАКОНА · ОБРАЗОВАНИЕ В КИТАЕ</text>
+  </g>
+</svg>
