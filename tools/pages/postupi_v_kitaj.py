@@ -174,7 +174,8 @@ SECTIONS = [
                "Бухгалтерский учёт", "Маркетинг и электронная коммерция",
                "Юриспруденция", "Информационные технологии",
                "Искусственный интеллект и Data Science", "<a href=\"/staty/tehnicheskie-universitety-kitaya\">Инженерия и робототехника</a>",
-               "<a href=\"/staty/medicinskie-universitety-kitaya\">Медицина и биомедицина</a>", "Дизайн и производственные технологии"]},
+               "<a href=\"/staty/medicinskie-universitety-kitaya\">Медицина и биомедицина</a>", "Дизайн и производственные технологии"],
+     "after": '''    <p class="pullout reveal">Не знаете, с какого вуза начать? <a href="/staty/kak-vybrat-universitet-v-kitae">Сравните специальность, язык, город и бюджет</a> по нашему пошаговому алгоритму.</p>'''},
 
     {"kind": "raw", "html": '''
 <section class="section steps-section">

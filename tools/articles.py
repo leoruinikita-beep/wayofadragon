@@ -10,6 +10,7 @@
 """
 
 ARTICLES = [
+    "staty_vybor",
     "staty_tehnicheskie",
     "staty_medicina",
     "staty_obrazovanie",
