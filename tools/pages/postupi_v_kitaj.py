@@ -28,6 +28,50 @@ KEYWORDS = ("поступление в вузы Китая, поступлени
 NAME = "Поступление в вузы, колледжи, школы и языковые курсы Китая"
 BODY_CLASS = "page-admission"
 
+
+def quiz():
+    return '''
+<section class="section ua-quiz-intro" aria-labelledby="ua-quiz-intro-title">
+  <div class="wrap">
+    <div class="ua-quiz-intro__box reveal">
+      <div>
+        <h2 id="ua-quiz-intro-title">Уделите 3 минуты, и мы подберём вам учебное заведение</h2>
+        <p>Для этого вам необходимо заполнить форму ниже. Вопросы со звёздочкой * обязательны к ответу.</p>
+      </div>
+      <button class="btn btn--primary" type="button" data-modal="modal-ua-quiz">Начать →</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal ua-quiz" id="modal-ua-quiz" role="dialog" aria-modal="true" aria-labelledby="ua-quiz-title" aria-hidden="true">
+  <div class="modal__box ua-quiz__box">
+    <h2 class="sr-only" id="ua-quiz-title">Анкета подбора учебного заведения</h2>
+    <div class="ua-quiz__top" data-quiz-top>
+      <div class="ua-quiz__track" data-quiz-track role="progressbar" aria-label="Прогресс анкеты" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
+        <span data-quiz-bar></span>
+      </div>
+      <span class="ua-quiz__counter" data-quiz-progress>1 / 18</span>
+      <button class="modal__close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <form id="ua-quiz-form" method="post" novalidate>
+      <div class="ua-quiz__step" data-quiz-step></div>
+      <p class="ua-quiz__error" data-quiz-error role="alert" aria-live="polite"></p>
+      <div class="hp" aria-hidden="true">
+        <label for="ua-quiz-website">Не заполняйте это поле</label>
+        <input id="ua-quiz-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="ua-quiz__actions">
+        <button class="btn btn--ghost" type="button" data-quiz-back hidden>← Назад</button>
+        <button class="btn btn--primary" type="submit" data-quiz-next>Далее →</button>
+      </div>
+    </form>
+    <div class="ua-quiz__success" data-quiz-success role="status" tabindex="-1" hidden></div>
+    <button class="modal__close ua-quiz__success-close" type="button" aria-label="Закрыть" hidden>×</button>
+  </div>
+</div>
+'''
+
+
 # Университеты. Поля: (название, китайское имя, перевод, город, описание)
 UNIVERSITIES = [
     ("Tsinghua University", "清华大学", "Университет Цинхуа", "Пекин",
@@ -509,6 +553,7 @@ def page():
                  sub_compact=True,
                  cta_label="Узнать подробнее",
                  cta_title="Узнать подробнее про поступление в Китай")
+            + quiz()
             + compose(SECTIONS)
             + telegram(alt_section=True,
                        channel="https://t.me/+TK1VE0hXRG1lZjY6",
@@ -533,4 +578,5 @@ def page():
                    "уровне, какое направление интересует. Предложим подходящие вузы, "
                    "колледжи, школы или языковые курсы и расскажем, что потребуется "
                    "для поступления, в том числе по грантам.", alt_section=False)
+            + '<script src="/assets/admission-quiz.js" defer></script>'
             + faq_jsonld())

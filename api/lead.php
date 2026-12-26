@@ -162,7 +162,11 @@ function validate_lead(array $input): array
 
 function lead_comments(array $data, string $phone, string $ip): string
 {
-    $channel = $data['channel'] === 'Phone' ? 'Позвонить' : $data['channel'];
+    $isQuiz = $data['source'] === 'ua_quiz';
+    $channel = $data['channel'] === 'Phone' ? ($isQuiz ? 'Звонок' : 'Позвонить') : $data['channel'];
+    if ($isQuiz && $data['channel'] === 'Other' && $data['channel_other'] !== '') {
+        $channel = $data['channel_other'];
+    }
     $lines = [
         'Заявка с сайта wayofadragon.com',
         '',
@@ -170,7 +174,7 @@ function lead_comments(array $data, string $phone, string $ip): string
         'Канал: ' . $channel,
         'Телефон: ' . $phone,
     ];
-    if ($data['channel_other'] !== '') {
+    if (!$isQuiz && $data['channel_other'] !== '') {
         $lines[] = 'Другой канал: ' . $data['channel_other'];
     }
     if ($data['comment'] !== '') {

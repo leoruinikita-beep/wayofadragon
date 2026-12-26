@@ -102,6 +102,45 @@
   </div>
 </section>
 
+<section class="section ua-quiz-intro" aria-labelledby="ua-quiz-intro-title">
+  <div class="wrap">
+    <div class="ua-quiz-intro__box reveal">
+      <div>
+        <h2 id="ua-quiz-intro-title">Уделите 3 минуты, и мы подберём вам учебное заведение</h2>
+        <p>Для этого вам необходимо заполнить форму ниже. Вопросы со звёздочкой * обязательны к ответу.</p>
+      </div>
+      <button class="btn btn--primary" type="button" data-modal="modal-ua-quiz">Начать →</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal ua-quiz" id="modal-ua-quiz" role="dialog" aria-modal="true" aria-labelledby="ua-quiz-title" aria-hidden="true">
+  <div class="modal__box ua-quiz__box">
+    <h2 class="sr-only" id="ua-quiz-title">Анкета подбора учебного заведения</h2>
+    <div class="ua-quiz__top" data-quiz-top>
+      <div class="ua-quiz__track" data-quiz-track role="progressbar" aria-label="Прогресс анкеты" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
+        <span data-quiz-bar></span>
+      </div>
+      <span class="ua-quiz__counter" data-quiz-progress>1 / 18</span>
+      <button class="modal__close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <form id="ua-quiz-form" method="post" novalidate>
+      <div class="ua-quiz__step" data-quiz-step></div>
+      <p class="ua-quiz__error" data-quiz-error role="alert" aria-live="polite"></p>
+      <div class="hp" aria-hidden="true">
+        <label for="ua-quiz-website">Не заполняйте это поле</label>
+        <input id="ua-quiz-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="ua-quiz__actions">
+        <button class="btn btn--ghost" type="button" data-quiz-back hidden>← Назад</button>
+        <button class="btn btn--primary" type="submit" data-quiz-next>Далее →</button>
+      </div>
+    </form>
+    <div class="ua-quiz__success" data-quiz-success role="status" tabindex="-1" hidden></div>
+    <button class="modal__close ua-quiz__success-close" type="button" aria-label="Закрыть" hidden>×</button>
+  </div>
+</div>
+
 <section class="section section--audience">
   <div class="wrap">
     <div class="section__head reveal">
@@ -990,7 +1029,7 @@
     </div>
   </div>
 </section>
-
+<script src="/assets/admission-quiz.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
