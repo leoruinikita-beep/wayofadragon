@@ -2478,7 +2478,7 @@ body.page-admission{
 /* Пошаговая анкета подбора учебного заведения */
 .page-admission .ua-quiz-intro{ padding-block:clamp(3rem,6vw,5rem); background:#0d0e11; }
 .ua-quiz-intro__box{
-  display:flex; align-items:center; justify-content:space-between; gap:2rem;
+  display:flex; flex-direction:column; align-items:flex-start; gap:1.5rem;
   padding:clamp(1.5rem,3.5vw,2.75rem); border:1px solid var(--line-strong);
   background:linear-gradient(120deg,rgba(233,196,106,.07),transparent 60%);
 }
@@ -2520,7 +2520,8 @@ body.page-admission{
 .ua-quiz__choice input:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
 .ua-quiz__subfield{ display:grid; gap:.55rem; margin-top:1.25rem; color:var(--text-dim); font-size:.875rem; }
 .ua-quiz__subtitle{ margin:1.5rem 0 .8rem; color:var(--text-dim); font-size:.875rem; }
-.ua-quiz__phone{ max-width:430px; }
+.page-admission .ua-quiz__phone{ width:100%; max-width:none; grid-template-columns:110px minmax(0,1fr); }
+.ua-quiz__phone-code{ min-width:0; }
 .ua-quiz__consent{ margin-top:1.5rem; }
 .ua-quiz__error{ min-height:1.4rem; margin:.8rem 0 0; color:#e9a098; font-size:.875rem; }
 .ua-quiz__actions{ display:flex; justify-content:space-between; gap:.75rem; margin-top:.5rem; }
@@ -2538,6 +2539,7 @@ body.page-admission{
   .page-admission .ua-quiz__box{ max-height:94svh; }
   .ua-quiz__top{ gap:.75rem; margin-bottom:1.5rem; }
   .ua-quiz__step{ min-height:250px; }
+  .page-admission .ua-quiz__phone{ grid-template-columns:88px minmax(0,1fr); }
   .ua-quiz__options--two{ grid-template-columns:1fr; }
   .ua-quiz__actions .btn{ flex:1; min-width:0; padding-inline:.8rem; }
 }

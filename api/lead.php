@@ -120,8 +120,11 @@ function validate_lead(array $input): array
         validation_error('country_code', 'Код страны: от +1 до +9999');
     }
     $phoneLength = text_length($data['phone']);
-    if ($phoneLength < 5 || $phoneLength > 25 || !preg_match('/^[\d\s()\-]+$/u', $data['phone'])) {
-        validation_error('phone', 'Телефон: 5–25 символов, только цифры, пробелы, скобки и тире');
+    $isQuiz = $data['source'] === 'ua_quiz';
+    $phonePattern = $isQuiz ? '/^\+?[\d\s()\-]+$/u' : '/^[\d\s()\-]+$/u';
+    if ($phoneLength < 5 || $phoneLength > 25 || !preg_match($phonePattern, $data['phone'])) {
+        validation_error('phone', 'Телефон: 5–25 символов, только цифры, пробелы, скобки и тире' .
+            ($isQuiz ? ', можно + в начале' : ''));
     }
     if (!in_array(strtolower($data['agree']), ['true', '1', 'yes', 'on'], true)) {
         validation_error('agree', 'Нужно согласие на обработку персональных данных');
@@ -228,7 +231,9 @@ if ($rateError !== null) {
 $data = validate_lead($input);
 $data['source'] = $data['source'] !== '' ? $data['source'] : 'site';
 $data['source_name'] = $data['source_name'] !== '' ? $data['source_name'] : 'Сайт wayofadragon.com';
-$fullPhone = $data['country_code'] . $data['phone'];
+$fullPhone = $data['source'] === 'ua_quiz' && strpos($data['phone'], '+') === 0
+    ? $data['phone']
+    : $data['country_code'] . $data['phone'];
 
 try {
     $config = load_config();

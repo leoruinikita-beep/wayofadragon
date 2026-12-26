@@ -301,16 +301,18 @@
       answers.country_code = countryCode(answers.citizenship) || '+7';
     }
     var row = el('div', 'phone-row ua-quiz__phone');
-    var codeLabel = el('label', 'sr-only', 'Код страны');
+    var codeLabel = el('label', 'ua-quiz__phone-code');
+    var codeCaption = el('span', 'sr-only', 'Код страны');
     var code = textInput('country_code', { autocomplete: 'tel-country-code', maxlength: 5 });
     code.setAttribute('aria-label', 'Код страны');
     code.value = answers.country_code || '';
     code.addEventListener('input', function () { codeTouched = true; });
-    var phone = textInput('phone', { autocomplete: 'tel-national', maxlength: 25 });
+    var phone = textInput('phone', { autocomplete: 'tel', maxlength: 25 });
     phone.type = 'tel';
     phone.inputMode = 'tel';
-    phone.placeholder = 'Номер телефона';
+    phone.placeholder = 'Например, +7 (999) 765-23-22';
     phone.setAttribute('aria-label', 'Номер телефона');
+    codeLabel.appendChild(codeCaption);
     codeLabel.appendChild(code);
     row.appendChild(codeLabel);
     row.appendChild(phone);
@@ -424,8 +426,9 @@
         showError('Укажите код страны, например +7', stepHost.querySelector('[name="country_code"]'));
         return false;
       }
-      if (!/^[0-9\s()\-]{5,25}$/.test((answers.phone || '').trim())) {
-        showError('Заполните это поле', stepHost.querySelector('[name="phone"]'));
+      if (!/^\+?[0-9\s()\-]{5,25}$/.test((answers.phone || '').trim())) {
+        showError('Введите телефон цифрами; можно использовать +, пробелы, скобки и дефисы',
+          stepHost.querySelector('[name="phone"]'));
         return false;
       }
     }
