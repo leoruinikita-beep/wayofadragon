@@ -128,7 +128,8 @@ def body():
 
 
 def page():
-    return (hero("Открытие компании в Китае «под ключ»", "", "Открытие компании в Китае")
+    return (hero("Открытие компании в Китае «под ключ»", "",
+                 "Открытие компании в Китае", photo="registration")
             + body()
             + telegram(alt_section=False)
             + form(SLUG, NAME + " — форма на странице",

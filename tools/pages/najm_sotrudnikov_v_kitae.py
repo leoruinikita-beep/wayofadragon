@@ -208,7 +208,7 @@ def body():
 
 def page():
     return (hero("Найм сотрудников в Китае и для работы с Китаем", HERO_TAG,
-                 "Найм сотрудников в Китае")
+                 "Найм сотрудников в Китае", photo="hiring")
             + body()
             + telegram(alt_section=True)
             + form(SLUG, NAME + " — форма на странице",

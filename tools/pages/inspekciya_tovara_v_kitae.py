@@ -202,7 +202,7 @@ def body():
 def page():
     return (hero("Инспекция (приёмка) товара в китае",
                  "Ваш контроль качества на расстоянии",
-                 "Инспекция товара")
+                 "Инспекция товара", photo="inspection")
             + body()
             + telegram(alt_section=False)
             + form(SLUG, NAME + " — форма на странице",

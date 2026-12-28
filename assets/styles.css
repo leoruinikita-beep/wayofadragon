@@ -455,6 +455,94 @@ h1,h2,h3,h4{ margin:0; line-height:1.12; letter-spacing:-.02em; font-weight:700;
   .hero--shot-beauty{ background-position:50% 62%; }
 }
 
+.hero--shot-consultation{
+  background-image:url(img/online-consultation-china/hero-bg.jpg);
+  background-position:75% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-consultation{ background-position:50% 50%; }
+}
+
+.hero--shot-legal{
+  background-image:url(img/yuridicheskie-uslugi-v-kitae/hero-bg.jpg);
+  background-position:88% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-legal{ background-position:50% 50%; }
+}
+
+.hero--shot-direct-furniture{
+  background-image:url(img/tour-mebel/hero-bg.jpg);
+  background-position:78% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-direct-furniture{ background-position:50% 50%; }
+}
+
+.hero--shot-shopping{
+  background-image:url(img/shop-tour/hero-bg.jpg);
+  background-position:88% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-shopping{ background-position:50% 50%; }
+}
+
+.hero--shot-inspection{
+  background-image:url(img/inspekciya-tovara-v-kitae/hero-bg.jpg);
+  background-position:78% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-inspection{ background-position:50% 50%; }
+}
+
+.hero--shot-audit{
+  background-image:url(img/audit-kompanij-v-kitae/hero-bg.jpg);
+  background-position:75% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-audit{ background-position:50% 50%; }
+}
+
+.hero--shot-hiring{
+  background-image:url(img/najm-sotrudnikov-v-kitae/hero-bg.jpg);
+  background-position:82% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-hiring{ background-position:50% 50%; }
+}
+
+.hero--shot-hongkong{
+  background-image:url(img/otkritie-kompanii-v-gonkonge/hero-bg.jpg);
+  background-position:82% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-hongkong{ background-position:50% 50%; }
+}
+
+.hero--shot-trademark{
+  background-image:url(img/trademark-registration-china/hero-bg.jpg);
+  background-position:75% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-trademark{ background-position:50% 50%; }
+}
+
+.hero--shot-registration{
+  background-image:url(img/otkritie-kompanii-v-kitae/hero-bg.jpg);
+  background-position:85% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-registration{ background-position:50% 50%; }
+}
+
+.hero--shot-expo{
+  background-image:url(img/distancionnoe-poseshchenie-vystavok-v-kitae/hero-bg.jpg);
+  background-position:72% 50%;
+}
+@media (min-width:760px){
+  .hero--shot-expo{ background-position:50% 50%; }
+}
+
 .hero__title em{
   display:block; font-style:normal;
   background:linear-gradient(100deg,var(--gold) 0%,#fff 45%,var(--accent-soft) 100%);
