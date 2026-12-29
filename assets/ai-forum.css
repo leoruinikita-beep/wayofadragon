@@ -1,0 +1,535 @@
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/assets/fonts/manrope-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("/assets/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body.ai-forum-page {
+  --af-bg: #07070d;
+  --af-surface: rgba(255,255,255,.035);
+  --af-surface-2: rgba(255,255,255,.065);
+  --af-border: rgba(255,255,255,.09);
+  --af-border-bright: rgba(255,255,255,.2);
+  --af-text: #f4f4f8;
+  --af-dim: rgba(244,244,248,.7);
+  --af-mute: rgba(244,244,248,.48);
+  --af-accent: #ff3d00;
+  --af-orange: #ff6b35;
+  --af-gold: #ffb800;
+  --af-neon: #00f0ff;
+  --af-gradient: linear-gradient(135deg, #ff3d00 0%, #ff6b35 48%, #ffb800 100%);
+  --af-nav-height: 60px;
+  background: var(--af-bg);
+  color: var(--af-text);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.ai-forum-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(58vw 58vw at 88% -12%, rgba(255,61,0,.17), transparent 62%),
+              radial-gradient(52vw 52vw at -12% 26%, rgba(124,58,237,.15), transparent 62%),
+              radial-gradient(44vw 44vw at 54% 108%, rgba(0,240,255,.07), transparent 62%);
+}
+.ai-forum-page > .topbar,
+.ai-forum-page > .header,
+.ai-forum-page > .drawer { display: none; }
+.ai-forum-page #main,
+.ai-forum-page > .footer { position: relative; }
+.ai-forum-page .af-wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.ai-forum-page .af-grad {
+  background: var(--af-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.ai-forum-page :focus-visible { outline-color: var(--af-neon); }
+
+.ai-forum-page .af-nav {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  height: var(--af-nav-height);
+  display: flex;
+  align-items: center;
+  background: rgba(7,7,13,.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--af-border);
+}
+.ai-forum-page .af-nav-in { display: flex; align-items: center; gap: 18px; }
+.ai-forum-page .af-nav-name {
+  flex: none;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ai-forum-page .af-nav-links { display: flex; gap: 4px; margin-left: auto; }
+.ai-forum-page .af-nav-links a {
+  padding: 7px 12px;
+  border-radius: 100px;
+  color: var(--af-mute);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color .18s ease, background .18s ease;
+}
+.ai-forum-page .af-nav-links a:hover,
+.ai-forum-page .af-nav-links a.is-active { color: var(--af-text); background: var(--af-surface-2); }
+.ai-forum-page .af-nav-home,
+.ai-forum-page .af-nav-cta { flex: none; }
+.ai-forum-page .af-nav-btn { display: none; }
+
+.ai-forum-page .af-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.ai-forum-page .af-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 14px 22px;
+  border: 1px solid var(--af-border-bright);
+  border-radius: 100px;
+  background: var(--af-surface-2);
+  color: var(--af-text);
+  font: 700 15px/1.2 "Manrope", sans-serif;
+  cursor: pointer;
+  text-align: center;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.ai-forum-page .af-btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.42); }
+.ai-forum-page .af-btn-main {
+  background: var(--af-gradient);
+  border-color: transparent;
+  color: #150800;
+  box-shadow: 0 12px 36px rgba(255,61,0,.32);
+}
+.ai-forum-page .af-btn-main:hover { box-shadow: 0 18px 46px rgba(255,61,0,.45); }
+.ai-forum-page .af-btn-wa {
+  background: linear-gradient(135deg, #3ee07f, #25d366);
+  border-color: transparent;
+  color: #04291a;
+  box-shadow: 0 12px 36px rgba(37,211,102,.3);
+}
+.ai-forum-page .af-btn-tg {
+  background: linear-gradient(135deg, #2aabee, #229ed9);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 12px 36px rgba(34,158,217,.3);
+}
+.ai-forum-page .af-btn-sm { min-height: 40px; padding: 9px 16px; font-size: 13.5px; }
+.ai-forum-page .af-btn svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+
+.ai-forum-page .af-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 26px;
+  padding: 40px 0 26px;
+  text-align: left;
+}
+.ai-forum-page .af-hero-bg {
+  position: absolute;
+  z-index: -1;
+  left: calc(50% - 50vw);
+  top: 0;
+  bottom: 0;
+  width: 100vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ai-forum-page .af-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: .5;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.ai-forum-page .af-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  padding: 7px 15px;
+  border: 1px solid rgba(255,107,53,.75);
+  border-radius: 100px;
+  background: rgba(7,7,13,.78);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(0,0,0,.45);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.ai-forum-page .af-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--af-accent);
+  box-shadow: 0 0 10px var(--af-accent);
+}
+.ai-forum-page .af-hero h1 {
+  margin: 0 0 20px;
+  font-size: clamp(50px, 12.5vw, 118px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: .92;
+  text-transform: uppercase;
+}
+.ai-forum-page .af-hero h1 span { display: block; }
+.ai-forum-page .af-hero h1 em { font-style: normal; }
+.ai-forum-page .af-hero-lead {
+  max-width: 640px;
+  margin: 0 0 12px;
+  font-size: clamp(17px, 2.4vw, 23px);
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow: 0 1px 3px #05050a, 0 0 16px #05050a;
+}
+.ai-forum-page .af-hero-sub {
+  max-width: 590px;
+  margin: 0;
+  color: #c9c9d4;
+  font-size: clamp(15px, 1.9vw, 17px);
+  text-shadow: 0 1px 3px #05050a, 0 0 16px #05050a;
+}
+.ai-forum-page .af-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.ai-forum-page .af-fact {
+  min-width: 150px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255,107,53,.45);
+  border-radius: 16px;
+  background: rgba(16,9,12,.82);
+}
+.ai-forum-page .af-fact small {
+  display: block;
+  color: var(--af-mute);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.ai-forum-page .af-fact b { font-size: 17px; font-weight: 800; }
+.ai-forum-page .af-hero .af-btns { justify-content: flex-start; }
+
+.ai-forum-page .af-net { min-width: 0; align-self: center; }
+.ai-forum-page .af-network { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; margin: 0 auto; }
+.ai-forum-page .af-net-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ai-forum-page .af-ring { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 1; }
+.ai-forum-page .af-wire { fill: none; stroke: rgba(255,107,53,.3); stroke-width: 1.5; transition: stroke .35s ease, stroke-width .35s ease; }
+.ai-forum-page .af-wire.is-active { stroke: var(--af-gold); stroke-width: 3; }
+.ai-forum-page .af-pulse {
+  fill: none;
+  stroke: #ffd98a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 5;
+  opacity: 0;
+}
+.ai-forum-page .af-pulse.is-active { opacity: 1; animation: af-net-pulse 1.7s linear infinite; }
+@keyframes af-net-pulse { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -95; } }
+.ai-forum-page .af-net-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60%;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.ai-forum-page .af-net-core img {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 68%, transparent 100%);
+}
+.ai-forum-page .af-net-core b {
+  position: absolute;
+  left: 50%;
+  top: 77%;
+  transform: translate(-50%,-50%);
+  padding: 7px 12px;
+  border: 1px solid rgba(255,184,0,.55);
+  border-radius: 9px;
+  background: rgba(10,8,12,.82);
+  color: #fff;
+  font-size: clamp(12.5px, 3.4vw, 17px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ai-forum-page .af-node {
+  position: absolute;
+  width: 23%;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  padding: 3px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.22);
+  transition: background .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.ai-forum-page .af-node img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.ai-forum-page .af-node:nth-of-type(1) { left: 50%; top: 12%; }
+.ai-forum-page .af-node:nth-of-type(2) { left: 86.14%; top: 38.26%; }
+.ai-forum-page .af-node:nth-of-type(3) { left: 72.34%; top: 80.74%; }
+.ai-forum-page .af-node:nth-of-type(4) { left: 27.66%; top: 80.74%; }
+.ai-forum-page .af-node:nth-of-type(5) { left: 13.86%; top: 38.26%; }
+.ai-forum-page .af-node.is-active {
+  z-index: 2;
+  background: var(--af-gradient);
+  transform: translate(-50%,-50%) scale(1.13);
+  box-shadow: 0 0 44px rgba(255,107,53,.5);
+}
+.ai-forum-page .af-net-cap { position: relative; max-width: 560px; min-height: 104px; margin: 14px auto 0; text-align: center; }
+.ai-forum-page .af-net-cap a { display: none; }
+.ai-forum-page .af-net-cap a.is-active { display: block; animation: af-cap-in .35s ease-out; }
+.ai-forum-page .af-net-cap b { display: block; font-size: 18px; font-weight: 800; line-height: 1.3; }
+.ai-forum-page .af-net-cap small { display: block; margin-bottom: 4px; color: var(--af-orange); font-size: 14.5px; font-weight: 700; }
+@keyframes af-cap-in { from { opacity: .2; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.ai-forum-page .af-nums {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  margin-top: 14px;
+  border-top: 1px solid var(--af-border);
+  border-bottom: 1px solid var(--af-border);
+}
+.ai-forum-page .af-nums > div { padding: 22px 0; }
+.ai-forum-page .af-nums > div + div { border-top: 1px solid var(--af-border); }
+.ai-forum-page .af-nums b { display: block; margin-bottom: 9px; font-size: clamp(34px, 5vw, 54px); font-weight: 800; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.ai-forum-page .af-nums p { max-width: 330px; margin: 0; color: var(--af-dim); font-size: 15px; line-height: 1.5; }
+
+.ai-forum-page .af-section { padding: 70px 0; }
+.ai-forum-page .af-sec-head { max-width: 860px; margin-bottom: 28px; }
+.ai-forum-page .af-label { display: block; margin-bottom: 12px; color: var(--af-orange); font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+.ai-forum-page .af-section h2,
+.ai-forum-page .af-tgc h2,
+.ai-forum-page .af-final h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 4.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.ai-forum-page .af-sec-head p { margin: 0; color: var(--af-dim); font-size: clamp(15px, 1.8vw, 17px); }
+.ai-forum-page .af-cta-row { margin-top: 26px; }
+
+.ai-forum-page #af-telegram { padding: 34px 0 6px; }
+.ai-forum-page .af-tgc {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 36px;
+  align-items: center;
+  padding: 30px 34px;
+  border: 1px solid rgba(42,171,238,.38);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(42,171,238,.16), rgba(42,171,238,.04) 45%, rgba(255,255,255,.02));
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+.ai-forum-page .af-tgc-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #8fd8ff; font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.ai-forum-page .af-tgc-eyebrow svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+.ai-forum-page .af-tgc h2 { font-size: clamp(22px, 3vw, 30px); }
+.ai-forum-page .af-tgc p { max-width: 640px; margin: 0 0 22px; color: var(--af-dim); }
+.ai-forum-page .af-tgc-qr { width: 196px; text-align: center; }
+.ai-forum-page .af-tgc-qr img { width: 176px; height: 176px; margin: 0 auto 10px; padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 12px 36px rgba(34,158,217,.28); }
+.ai-forum-page .af-tgc-qr small { display: block; color: var(--af-mute); font-size: 12.5px; line-height: 1.45; }
+
+.ai-forum-page .af-asks { margin: 0; padding: 0; border-top: 1px solid var(--af-border); list-style: none; }
+.ai-forum-page .af-asks a { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 4px 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--af-border); transition: background .2s ease; }
+.ai-forum-page .af-asks a:hover { background: var(--af-surface); }
+.ai-forum-page .af-asks img { width: 48px; height: 48px; border-radius: 50%; }
+.ai-forum-page .af-asks b { font-size: clamp(17px, 2.2vw, 22px); font-weight: 700; line-height: 1.3; }
+.ai-forum-page .af-asks small { grid-column: 2; color: var(--af-dim); font-size: 14.5px; }
+
+.ai-forum-page .af-timeline { display: grid; gap: 12px; }
+.ai-forum-page .af-talk {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  padding: 24px 22px;
+  border: 1px solid var(--af-border);
+  border-radius: 22px;
+  background: var(--af-surface);
+  scroll-margin-top: calc(var(--af-nav-height) + 16px);
+  transition: border-color .3s ease;
+}
+.ai-forum-page .af-talk:target { border-color: var(--af-orange); }
+.ai-forum-page .af-talk time { color: var(--af-orange); font-size: 24px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.ai-forum-page .af-talk h3 { margin: 0 0 14px; font-size: clamp(20px, 2.6vw, 27px); font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+.ai-forum-page .af-talk-who { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 700; }
+.ai-forum-page .af-talk-who img { width: 44px; height: 44px; border-radius: 50%; }
+.ai-forum-page .af-talk ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.ai-forum-page .af-talk li { position: relative; padding-left: 20px; color: var(--af-dim); font-size: 15.5px; }
+.ai-forum-page .af-talk li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--af-orange); }
+.ai-forum-page .af-pause { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 14px 22px; border: 1px dashed var(--af-border-bright); border-radius: 18px; color: var(--af-dim); }
+.ai-forum-page .af-pause time { color: var(--af-text); font-weight: 800; white-space: nowrap; }
+.ai-forum-page .af-nb { white-space: nowrap; }
+
+.ai-forum-page .af-people { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.ai-forum-page .af-person { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; align-items: start; padding: 24px 22px; border: 1px solid var(--af-border); border-radius: 24px; background: var(--af-surface); }
+.ai-forum-page .af-person > img { width: 128px; height: 128px; padding: 3px; border-radius: 50%; background: var(--af-gradient); }
+.ai-forum-page .af-person h3 { margin: 0 0 6px; font-size: 23px; font-weight: 800; letter-spacing: -.015em; line-height: 1.15; }
+.ai-forum-page .af-person .af-role { margin-bottom: 10px; color: var(--af-orange); font-size: 15px; font-weight: 700; line-height: 1.45; }
+.ai-forum-page .af-person p { margin: 0; color: var(--af-dim); font-size: 15.5px; }
+.ai-forum-page .af-person p + p { margin-top: 8px; }
+.ai-forum-page .af-to-talk { display: inline-block; margin-top: 14px; border-bottom: 1px solid rgba(255,255,255,.35); font-size: 14.5px; font-weight: 700; }
+.ai-forum-page .af-to-talk + .af-to-talk { margin-left: 18px; }
+.ai-forum-page .af-to-talk:hover { border-color: var(--af-orange); }
+
+.ai-forum-page .af-sec-img { margin: 0 0 26px; aspect-ratio: 21 / 9; overflow: hidden; border: 1px solid var(--af-border); border-radius: 24px; background: #0d0d15; }
+.ai-forum-page .af-sec-img img { width: 100%; height: 100%; object-fit: cover; }
+.ai-forum-page .af-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 13px; }
+.ai-forum-page .af-card { padding: 24px; border: 1px solid var(--af-border); border-radius: 20px; background: var(--af-surface); transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.ai-forum-page .af-card:hover { border-color: var(--af-border-bright); background: var(--af-surface-2); transform: translateY(-3px); }
+.ai-forum-page .af-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; line-height: 1.25; }
+.ai-forum-page .af-card p { margin: 0; color: var(--af-dim); font-size: 15.5px; }
+
+.ai-forum-page .af-tariffs { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-items: stretch; }
+.ai-forum-page .af-tariff { position: relative; display: flex; flex-direction: column; padding: 28px 24px; border: 1px solid var(--af-border); border-radius: 24px; background: var(--af-surface); }
+.ai-forum-page .af-tariff h3 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: .02em; }
+.ai-forum-page .af-seats { display: inline-block; align-self: flex-start; margin-bottom: 14px; padding: 4px 11px; border-radius: 100px; background: var(--af-gradient); color: #150800; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.ai-forum-page .af-seats-muted { background: var(--af-surface-2); color: var(--af-mute); }
+.ai-forum-page .af-tariff .af-plus { margin: 0 0 10px; color: var(--af-mute); font-size: 14px; }
+.ai-forum-page .af-tariff ul { display: grid; gap: 9px; flex: 1; margin: 0 0 24px; padding: 0; list-style: none; }
+.ai-forum-page .af-tariff li { position: relative; padding-left: 24px; font-size: 15.5px; }
+.ai-forum-page .af-tariff li::before { content: "✓"; position: absolute; left: 0; color: var(--af-orange); font-weight: 800; }
+.ai-forum-page .af-tariff .af-btn { width: 100%; }
+.ai-forum-page .af-tariff-biz { border-color: rgba(255,107,53,.55); }
+.ai-forum-page .af-tariff-gold { border-color: rgba(255,184,0,.6); background: linear-gradient(180deg, rgba(255,184,0,.1), rgba(255,255,255,.03)); }
+.ai-forum-page .af-tariff-gold h3 { color: var(--af-gold); }
+
+.ai-forum-page .af-contacts { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
+.ai-forum-page .af-box { padding: 26px 24px; border: 1px solid var(--af-border); border-radius: 22px; background: var(--af-surface); }
+.ai-forum-page .af-box h3 { margin: 0 0 10px; font-size: 20px; font-weight: 800; }
+.ai-forum-page .af-box p,
+.ai-forum-page .af-box li { color: var(--af-dim); }
+.ai-forum-page .af-box p { margin: 0 0 12px; }
+.ai-forum-page .af-box p:last-child { margin-bottom: 0; }
+.ai-forum-page .af-box a { border-bottom: 1px solid rgba(255,255,255,.25); }
+.ai-forum-page .af-box a:hover { border-color: var(--af-orange); }
+.ai-forum-page .af-box ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ai-forum-page .af-box .af-sec-img { margin: 0 0 16px; aspect-ratio: 16 / 9; border-radius: 16px; }
+.ai-forum-page .af-final { padding: 46px 24px; border: 1px solid var(--af-border-bright); border-radius: 28px; background: linear-gradient(180deg, rgba(7,7,13,.62), rgba(7,7,13,.86)), url("/assets/img/ai-forum/mk-09-final-1600.webp") center / cover no-repeat; text-align: center; }
+.ai-forum-page .af-final h2 { margin-bottom: 22px; }
+.ai-forum-page .af-final p { max-width: 650px; margin: 0 auto 24px; color: #d4d4df; font-size: 17px; }
+.ai-forum-page .af-final .af-btns { justify-content: center; }
+
+@media (min-width: 700px) {
+  .ai-forum-page .af-nums { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .ai-forum-page .af-nums > div { padding: 28px 24px 28px 0; }
+  .ai-forum-page .af-nums > div + div { padding-left: 24px; border-top: 0; border-left: 1px solid var(--af-border); }
+  .ai-forum-page .af-talk { grid-template-columns: 150px minmax(0,1fr); padding: 30px 28px; }
+  .ai-forum-page .af-pause { padding: 14px 28px; }
+  .ai-forum-page .af-pause time { width: 138px; }
+  .ai-forum-page .af-person { grid-template-columns: 128px minmax(0,1fr); padding: 28px; }
+  .ai-forum-page .af-grid-two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ai-forum-page .af-contacts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ai-forum-page .af-hero .af-facts { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 8px; }
+  .ai-forum-page .af-hero .af-fact { min-width: 0; padding: 11px 15px; }
+  .ai-forum-page .af-hero .af-fact b { font-size: 15.5px; white-space: nowrap; }
+}
+@media (min-width: 860px) {
+  .ai-forum-page .af-asks a { grid-template-columns: 56px minmax(0,1fr) auto; padding: 20px 12px; }
+  .ai-forum-page .af-asks img { width: 56px; height: 56px; }
+  .ai-forum-page .af-asks small { grid-column: auto; text-align: right; }
+}
+@media (min-width: 1000px) {
+  .ai-forum-page .af-hero { grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); grid-template-rows: auto auto; column-gap: 46px; row-gap: 28px; padding: 54px 0 34px; }
+  .ai-forum-page .af-hero-top { align-self: end; }
+  .ai-forum-page .af-hero-bottom { align-self: start; }
+  .ai-forum-page .af-net { grid-column: 2; grid-row: 1 / span 2; }
+  .ai-forum-page .af-hero h1 { font-size: clamp(76px, 7.6vw, 110px); }
+  .ai-forum-page .af-hero .af-btn { padding: 13px 18px; font-size: 14.5px; }
+  .ai-forum-page .af-hero-bg img { object-position: 100% 40%; opacity: .62; }
+  .ai-forum-page .af-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #07070d 0, rgba(7,7,13,.9) 38%, rgba(7,7,13,.62) 48%, transparent 60%); }
+  .ai-forum-page .af-people { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ai-forum-page .af-person-lead { grid-column: 1 / -1; grid-template-columns: 200px minmax(0,1fr); gap: 32px; align-items: center; }
+  .ai-forum-page .af-person-lead > img { width: 200px; height: 200px; }
+  .ai-forum-page .af-person-lead h3 { font-size: 32px; }
+  .ai-forum-page .af-tariffs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 1240px) {
+  .ai-forum-page .af-tariffs { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .ai-forum-page .af-tariff { padding: 26px 20px; }
+  .ai-forum-page .af-tariff h3 { font-size: 23px; }
+  .ai-forum-page .af-tariff li { font-size: 15px; }
+}
+@media (max-width: 899px) {
+  .ai-forum-page .af-nav-in { justify-content: space-between; gap: 12px; }
+  .ai-forum-page .af-nav-cta { margin-left: auto; }
+  .ai-forum-page .af-nav-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; order: 2; width: 44px; height: 44px; margin-right: -10px; padding: 0 11px; border: 0; background: none; cursor: pointer; }
+  .ai-forum-page .af-nav-btn span { display: block; height: 2px; border-radius: 2px; background: var(--af-text); transition: transform .2s ease, opacity .2s ease; }
+  .ai-forum-page .af-nav.is-open .af-nav-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .ai-forum-page .af-nav.is-open .af-nav-btn span:nth-child(2) { opacity: 0; }
+  .ai-forum-page .af-nav.is-open .af-nav-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .ai-forum-page .af-nav-links { display: none; position: absolute; top: var(--af-nav-height); left: 0; right: 0; flex-direction: column; gap: 2px; margin: 0; padding: 10px 14px 16px; border-bottom: 1px solid var(--af-border); background: #07070d; box-shadow: 0 24px 50px rgba(0,0,0,.6); }
+  .ai-forum-page .af-nav.is-open .af-nav-links { display: flex; }
+  .ai-forum-page .af-nav-links a { padding: 13px 14px; border-radius: 14px; color: var(--af-dim); font-size: 17px; }
+}
+@media (max-width: 760px) {
+  .ai-forum-page #af-telegram { padding: 26px 0 0; }
+  .ai-forum-page .af-tgc { grid-template-columns: minmax(0,1fr); gap: 0; padding: 24px 20px; border-radius: 20px; }
+  .ai-forum-page .af-tgc-qr { display: none; }
+  .ai-forum-page .af-tgc .af-btn { width: 100%; }
+}
+@media (max-width: 699px) {
+  .ai-forum-page .af-hero { padding: 26px 0 6px; gap: 20px; }
+  .ai-forum-page .af-eyebrow { margin-bottom: 16px; padding: 7px 11px; gap: 7px; font-size: 10.5px; letter-spacing: .04em; }
+  .ai-forum-page .af-hero .af-facts { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 16px; }
+  .ai-forum-page .af-hero .af-fact { min-width: 0; padding: 11px 14px; }
+  .ai-forum-page .af-hero .af-fact b { font-size: 15.5px; white-space: nowrap; }
+  .ai-forum-page .af-network { max-width: 350px; }
+  .ai-forum-page .af-hero .af-btns,
+  .ai-forum-page .af-cta-row .af-btns,
+  .ai-forum-page .af-final .af-btns { flex-direction: column; }
+  .ai-forum-page .af-hero .af-btn,
+  .ai-forum-page .af-cta-row .af-btn,
+  .ai-forum-page .af-final .af-btn { width: 100%; padding: 15px 20px; font-size: 16px; }
+  .ai-forum-page .af-section { padding: 48px 0; }
+  .ai-forum-page .af-card,
+  .ai-forum-page .af-box,
+  .ai-forum-page .af-tariff { padding: 22px 20px; }
+  .ai-forum-page .af-nav-name { display: none; }
+  .ai-forum-page .af-nav-home,
+  .ai-forum-page .af-nav-cta { padding: 8px 13px; font-size: 13px; }
+  .ai-forum-page .af-sec-img { margin-bottom: 20px; aspect-ratio: 3 / 2; border-radius: 18px; }
+}
+@media (max-width: 390px) {
+  .ai-forum-page .af-nav-home { font-size: 12px; }
+  .ai-forum-page .af-nav-cta { padding-inline: 11px; font-size: 12px; }
+  .ai-forum-page .af-hero .af-fact b { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-forum-page .af-pulse.is-active,
+  .ai-forum-page .af-net-cap a.is-active { animation: none; }
+  .ai-forum-page .af-pulse.is-active { opacity: 0; }
+  .ai-forum-page .af-btn:hover,
+  .ai-forum-page .af-card:hover { transform: none; }
+}

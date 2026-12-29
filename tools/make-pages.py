@@ -31,7 +31,7 @@ PAGES = ["prorabotka_marshruta", "visa", "apec", "yuridicheskie_uslugi_v_kitae",
          "macao_one_day_tour",
          "avatar_mountains_tour_china",
          "dive_retreat_bohol",
-         "soberi_svoyu_ii_komandu",
+         "ai_forum",
          "trademark_registration_china",
          "online_consultation_china",
          "staty_poezdka", "staty_korporativ",
@@ -117,10 +117,12 @@ for mod_name in PAGES:
         ld = ARTICLE_LD % values
     else:
         ld = SERVICE_LD % values
+    ld = getattr(m, "LD", ld)
     html = (head(m.TITLE, m.DESC, url, getattr(m, "KEYWORDS", ""),
                  image=image, image_alt=getattr(m, "IMAGE_ALT", ""),
                  modified=modified,
-                 body_class=getattr(m, "BODY_CLASS", ""))
+                 body_class=getattr(m, "BODY_CLASS", ""),
+                 extra_head=getattr(m, "EXTRA_HEAD", ""))
             + m.page()
             + foot(m.NAME, ld))
     out = os.path.join(ROOT, m.SLUG + ".html")

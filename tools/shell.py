@@ -67,7 +67,7 @@ def actions(lead_title):
             'data-title="%s">Оставить заявку</button>\n%s\n      </div>' % (lead_title, messengers()))
 
 
-def head(title, desc, slug, keywords="", image="", image_alt="", modified="", body_class=""):
+def head(title, desc, slug, keywords="", image="", image_alt="", modified="", body_class="", extra_head=""):
     kw = '\n<meta name="keywords" content="%s">' % attr(keywords) if keywords else ""
     og_type = "website"
     og_image = "https://wayofadragon.com/icon-512.png"
@@ -110,7 +110,7 @@ def head(title, desc, slug, keywords="", image="", image_alt="", modified="", bo
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css">%(extra_head)s
 </head>
 <body%(body_class)s>
 
@@ -167,6 +167,7 @@ def head(title, desc, slug, keywords="", image="", image_alt="", modified="", bo
 """ % {"title": attr(title), "desc": attr(desc), "slug": attr(slug), "kw": kw,
           "og_type": og_type, "og_image": attr(og_image),
           "body_class": (' class="' + attr(body_class) + '"') if body_class else "",
+          "extra_head": extra_head,
           "article_meta": article_meta, "twitter_image": twitter_image}
 
 

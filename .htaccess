@@ -32,6 +32,7 @@ SetEnvIf Host "^(www\.)?wayofadragon\.com$" SITE_IS_PRODUCTION
 
   RewriteRule ^index\.html$ / [R=301,L]
   RewriteRule ^beauty-business-tour-china-2026$ /beauty-business-tour-china [R=301,L]
+  RewriteRule ^soberi-svoyu-ii-komandu$ /ai-forum [R=301,L]
 
   RewriteRule ^kak-organizovat-poezdku-v-kitaj$ /staty/kak-organizovat-poezdku-v-kitaj [R=301,L]
   RewriteRule ^kak-organizovat-korporativnyj-vyezd-v-Kitaj$ /staty/kak-organizovat-korporativnyj-vyezd-v-kitaj [R=301,L]
